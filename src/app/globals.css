@@ -1,26 +1,152 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono);
+  --font-heading: var(--font-heading);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-cta-foreground: var(--cta-foreground);
+  --color-cta: var(--cta);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* Exam-room wall chart: warm chart-paper, blue ink, callout red reserved for CTAs only. */
+  --background: #efede7;
+  --foreground: #1b2a2e;
+  --card: #f7f6f1;
+  --card-foreground: #1b2a2e;
+  --popover: #f7f6f1;
+  --popover-foreground: #1b2a2e;
+  --primary: #1f4e5f;
+  --primary-foreground: #f7f6f1;
+  --secondary: #e4e1d6;
+  --secondary-foreground: #1f4e5f;
+  --muted: #e9e7dc;
+  --muted-foreground: #414d4a;
+  --accent: #e4e1d6;
+  --accent-foreground: #1f4e5f;
+  --destructive: #a13a2e;
+  --border: #c7c2b2;
+  --input: #c7c2b2;
+  --ring: #1f4e5f;
+  /* Callout red -- reserved exclusively for affiliate/monetized CTAs. */
+  --cta: #c0392b;
+  --cta-foreground: #f7f6f1;
+  --grid-line: rgba(31, 78, 95, 0.14);
+  --chart-1: #1f4e5f;
+  --chart-2: #c0392b;
+  --chart-3: #6f8f7c;
+  --chart-4: #414d4a;
+  --chart-5: #8a6a3f;
+  --radius: 0.125rem;
+  --sidebar: #efede7;
+  --sidebar-foreground: #1b2a2e;
+  --sidebar-primary: #1f4e5f;
+  --sidebar-primary-foreground: #f7f6f1;
+  --sidebar-accent: #e4e1d6;
+  --sidebar-accent-foreground: #1f4e5f;
+  --sidebar-border: #c7c2b2;
+  --sidebar-ring: #1f4e5f;
+}
+
+.dark {
+  /* The same chart, read by lamp light: dark blue backing, pale ink lines. */
+  --background: #101c20;
+  --foreground: #e9e6dc;
+  --card: #16242a;
+  --card-foreground: #e9e6dc;
+  --popover: #16242a;
+  --popover-foreground: #e9e6dc;
+  --primary: #7fb0c2;
+  --primary-foreground: #101c20;
+  --secondary: #1c2e34;
+  --secondary-foreground: #e9e6dc;
+  --muted: #1c2e34;
+  --muted-foreground: #9fb0ac;
+  --accent: #1c2e34;
+  --accent-foreground: #e9e6dc;
+  --destructive: #d3665a;
+  --border: rgba(233, 230, 220, 0.14);
+  --input: rgba(233, 230, 220, 0.18);
+  --ring: #7fb0c2;
+  --cta: #e2564a;
+  --cta-foreground: #101c20;
+  --grid-line: rgba(127, 176, 194, 0.12);
+  --chart-1: #7fb0c2;
+  --chart-2: #e2564a;
+  --chart-3: #8fb39c;
+  --chart-4: #9fb0ac;
+  --chart-5: #c4a06a;
+  --sidebar: #16242a;
+  --sidebar-foreground: #e9e6dc;
+  --sidebar-primary: #7fb0c2;
+  --sidebar-primary-foreground: #101c20;
+  --sidebar-accent: #1c2e34;
+  --sidebar-accent-foreground: #e9e6dc;
+  --sidebar-border: rgba(233, 230, 220, 0.14);
+  --sidebar-ring: #7fb0c2;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  /* The faint graph-paper backing used on hero/band sections -- never on
+     long article body copy, where it would fight legibility. */
+  .chart-grid {
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
 }
