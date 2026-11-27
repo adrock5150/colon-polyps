@@ -8,8 +8,8 @@ import {
   pageTitle,
   serializeJsonLd,
 } from "@/lib/seo";
-import { HUBS, getHub, type Hub } from "@/lib/hubs";
-import { listArticles, type Article } from "@/lib/content";
+import { HUBS, getHub } from "@/lib/hubs";
+import { arrangeArticles, listArticles } from "@/lib/content";
 import { HubHero } from "@/components/hub-hero";
 import { ArticleIndex } from "@/components/article-index";
 
@@ -41,27 +41,6 @@ export async function generateMetadata({
     },
     openGraph: openGraphFor({ title: hub.title, description: hub.dek, url }),
   };
-}
-
-/**
- * Splits a hub's articles into the few to read first (in the order given in
- * `hubs.ts`) and the rest, A to Z by title.
- */
-function arrangeArticles(hub: Hub, articles: Article[]) {
-  const startHere = hub.startHere.map((slug) => {
-    const article = articles.find((candidate) => candidate.slug === slug);
-    if (!article) {
-      throw new Error(
-        `hubs.ts lists "${slug}" under startHere for "${hub.slug}", but content/${hub.slug}/${slug}.mdx is missing or a draft.`
-      );
-    }
-    return article;
-  });
-  const rest = articles
-    .filter((article) => !hub.startHere.includes(article.slug))
-    .sort((a, b) => a.frontmatter.title.localeCompare(b.frontmatter.title));
-
-  return { startHere, rest };
 }
 
 export default async function HubPage({ params }: { params: Promise<Params> }) {

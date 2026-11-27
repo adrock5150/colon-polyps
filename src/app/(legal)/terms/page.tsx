@@ -4,7 +4,8 @@ import { standalonePageMetadata } from "@/lib/seo";
 
 export const metadata = standalonePageMetadata({
   title: "Terms of Use",
-  description: "The terms that govern your use of Colon Polyps Guide.",
+  description:
+    "The terms that govern your use of Colon Polyps Guide: permitted use, medical content, affiliate links, third-party sites, and liability.",
   path: "/terms",
 });
 
