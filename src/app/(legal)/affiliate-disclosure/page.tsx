@@ -1,14 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "@/components/legal-page";
+import { standalonePageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = standalonePageMetadata({
   title: "Affiliate Disclosure",
   description: "How Colon Polyps Guide is funded, including our affiliate and advertising relationships.",
-  alternates: {
-    canonical: "https://colon-polyps.com/affiliate-disclosure",
-  },
-};
+  path: "/affiliate-disclosure",
+});
 
 export default function AffiliateDisclosurePage() {
   return (

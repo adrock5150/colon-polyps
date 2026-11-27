@@ -1,13 +1,11 @@
-import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal-page";
+import { standalonePageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = standalonePageMetadata({
   title: "Privacy Policy",
   description: "How Colon Polyps Guide collects, uses, and protects visitor information.",
-  alternates: {
-    canonical: "https://colon-polyps.com/privacy-policy",
-  },
-};
+  path: "/privacy-policy",
+});
 
 export default function PrivacyPolicyPage() {
   return (

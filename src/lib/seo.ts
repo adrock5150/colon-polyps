@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import type { Article } from "@/lib/content";
 import type { Hub } from "@/lib/hubs";
 
@@ -40,8 +41,39 @@ export function openGraphFor(page: { title: string; description: string; url: st
   };
 }
 
+/**
+ * Metadata for a page that stands on its own (About and the legal pages):
+ * title, description, canonical address, and share tags that match them.
+ */
+export function standalonePageMetadata(page: {
+  title: string;
+  description: string;
+  /** The page's address on the site, starting with a slash: "/about". */
+  path: string;
+}): Metadata {
+  const url = `${SITE_URL}${page.path}`;
+
+  return {
+    title: page.title,
+    description: page.description,
+    alternates: { canonical: url },
+    openGraph: openGraphFor({ title: page.title, description: page.description, url }),
+  };
+}
+
 export function articleUrl(article: Article): string {
   return `${SITE_URL}/${article.hub}/${article.slug}`;
+}
+
+/**
+ * An article's "updated" date as a full timestamp, for search engines.
+ * Google's Rich Results Test flags a bare date ("2026-11-26") as an invalid
+ * `dateModified`: it wants a time and a time zone as well. Only the day is
+ * recorded, so this gives noon UTC, which falls on that same calendar day
+ * anywhere from Hawaii to Japan.
+ */
+export function updatedAtTimestamp(updatedAt: string): string {
+  return `${updatedAt}T12:00:00+00:00`;
 }
 
 /** Short reference to the site's own Organization entry, defined in `siteJsonLd`. */
@@ -106,9 +138,10 @@ export function articleJsonLd(article: Article) {
     // Only the date of the last update is recorded for each article. There
     // is no `datePublished` because the original dates were not kept; do not
     // invent one.
-    dateModified: frontmatter.updatedAt,
+    dateModified: updatedAtTimestamp(frontmatter.updatedAt),
     image: frontmatter.heroImage ? `${SITE_URL}${frontmatter.heroImage}` : `${url}/opengraph-image`,
-    isAccessibleForFree: true,
+    // No `isAccessibleForFree` here: Google files any page that carries it
+    // under "Paywalled Content", which this site has none of.
     isPartOf: { "@id": WEBSITE_ID },
     // The site is published without named authors or a clinical reviewer, so
     // the author is the publication itself. Do not add a person here unless

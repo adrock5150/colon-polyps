@@ -15,6 +15,7 @@ import {
   openGraphFor,
   pageTitle,
   serializeJsonLd,
+  updatedAtTimestamp,
 } from "@/lib/seo";
 
 type Params = { hub: string; slug: string };
@@ -66,7 +67,7 @@ export async function generateMetadata({
     openGraph: {
       ...openGraphFor({ title, description: dek, url }),
       type: "article",
-      modifiedTime: updatedAt,
+      modifiedTime: updatedAtTimestamp(updatedAt),
       // With no photo, the share image comes from `opengraph-image.tsx`.
       ...(heroImage ? { images: [heroImage] } : {}),
     },

@@ -1,14 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "@/components/legal-page";
+import { standalonePageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = standalonePageMetadata({
   title: "Medical Disclaimer",
   description: "Important information about the limits of the medical content on Colon Polyps Guide.",
-  alternates: {
-    canonical: "https://colon-polyps.com/medical-disclaimer",
-  },
-};
+  path: "/medical-disclaimer",
+});
 
 export default function MedicalDisclaimerPage() {
   return (

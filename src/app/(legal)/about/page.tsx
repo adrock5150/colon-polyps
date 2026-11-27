@@ -1,15 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "@/components/legal-page";
+import { standalonePageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = standalonePageMetadata({
   title: "About This Site",
   description:
     "Who runs Colon Polyps Guide, how articles are sourced, what we do not do, and how to report an error.",
-  alternates: {
-    canonical: "https://colon-polyps.com/about",
-  },
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
