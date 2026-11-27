@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import type { HubSlug } from "@/lib/hubs";
+import { HUBS, type HubSlug } from "@/lib/hubs";
 
 const CONTENT_ROOT = path.join(process.cwd(), "content");
 
@@ -12,6 +12,12 @@ export type ArticleSource = {
 
 export type ArticleFrontmatter = {
   title: string;
+  /**
+   * Optional shorter title for the browser tab and search results, for the
+   * few articles whose `title` runs past about 60 characters. The page
+   * heading always uses `title`.
+   */
+  seoTitle?: string;
   dek: string;
   heroImage?: string;
   heroImageAlt?: string;
@@ -55,6 +61,60 @@ function hubDir(hub: HubSlug) {
   return path.join(CONTENT_ROOT, hub);
 }
 
+/**
+ * Text that only ever appears in an unfinished article. One of these once
+ * reached the live fiber page ("swap in real ASINs"), so any match now fails
+ * the build instead.
+ */
+const PLACEHOLDER_PATTERN =
+  /\b(TODO|TBD|FIXME|lorem ipsum|swap in|placeholder|coming soon|XXXX+)\b/i;
+
+/**
+ * Checks an article's frontmatter and body when it is loaded, and throws
+ * with the file name on the first problem. Articles load during
+ * `next build`, so a malformed article stops the build rather than
+ * publishing a broken page.
+ */
+function validateArticle(file: string, data: Record<string, unknown>, content: string) {
+  const fail = (problem: string): never => {
+    throw new Error(`Content check failed for ${file}: ${problem}`);
+  };
+  const isText = (value: unknown): value is string =>
+    typeof value === "string" && value.trim().length > 0;
+
+  if (!isText(data.title)) fail("`title` is missing.");
+  if (!isText(data.dek)) fail("`dek` is missing.");
+  if (data.seoTitle !== undefined && !isText(data.seoTitle)) fail("`seoTitle` is empty.");
+
+  // An unquoted YAML date is parsed into a Date object, which would then
+  // print with a time attached. Require the quoted "YYYY-MM-DD" form.
+  if (typeof data.updatedAt !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(data.updatedAt)) {
+    fail('`updatedAt` must be a quoted date such as "2026-11-26".');
+  } else if (Number.isNaN(new Date(data.updatedAt).getTime())) {
+    fail(`\`updatedAt\` is not a real date: ${data.updatedAt}`);
+  }
+
+  if (data.draft !== undefined && typeof data.draft !== "boolean") {
+    fail("`draft` must be true or false.");
+  }
+
+  if (data.sources !== undefined) {
+    if (!Array.isArray(data.sources)) fail("`sources` must be a list.");
+    for (const source of data.sources as unknown[]) {
+      const { label, url } = (source ?? {}) as Record<string, unknown>;
+      if (!isText(label)) fail("a source has no `label`.");
+      if (!isText(url) || !/^https:\/\/\S+$/.test(url)) {
+        fail(`source "${String(label)}" needs an https:// url.`);
+      }
+    }
+  }
+
+  const placeholder =
+    PLACEHOLDER_PATTERN.exec(`${String(data.title)}\n${String(data.dek)}`) ??
+    PLACEHOLDER_PATTERN.exec(content);
+  if (placeholder) fail(`unfinished text found ("${placeholder[0]}").`);
+}
+
 function estimateReadingTime(mdxSource: string): number {
   const words = mdxSource.trim().split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / 200));
@@ -75,6 +135,7 @@ export function getArticle(hub: HubSlug, slug: string): Article | null {
 
   const raw = fs.readFileSync(filePath, "utf8");
   const { data, content } = matter(raw);
+  validateArticle(`content/${hub}/${slug}.mdx`, data, content);
   const frontmatter = data as ArticleFrontmatter;
 
   return {
@@ -103,14 +164,133 @@ export function listAllArticles(hubs: HubSlug[]): Article[] {
   return hubs.flatMap((hub) => listArticles(hub));
 }
 
-export function getRelatedArticles(
-  hub: HubSlug,
-  currentSlug: string,
-  limit = 3
-): Article[] {
-  return listArticles(hub)
-    .filter((article) => article.slug !== currentSlug)
-    .slice(0, limit);
+/* ------------------------------------------------------------------ */
+/* Related articles                                                    */
+/* ------------------------------------------------------------------ */
+
+// Words too common in English, or on this site, to say what an article is
+// about. Nearly every page mentions the colon, so those words carry no signal.
+const STOPWORDS = new Set(
+  (
+    "the and for are but not you your with that this from have has had was were will can may might " +
+    "what when which who how why does did its it's into than then them they their there these those " +
+    "about after before more most some such only also other over under very much many any all each " +
+    "one two per out our get got use used using make made take taken help helps know known here " +
+    "should could would been being because while where between during both either often usually " +
+    "colon colorectal doctor doctors people person risk risks health"
+  ).split(" ")
+);
+
+function stem(word: string): string {
+  if (word.endsWith("ies") && word.length > 4) return `${word.slice(0, -3)}y`;
+  if (word.endsWith("s") && !word.endsWith("ss") && word.length > 3) return word.slice(0, -1);
+  return word;
+}
+
+function tokenize(text: string): string[] {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, " ")
+    .split(/[\s-]+/)
+    .filter((word) => word.length > 2 && !STOPWORDS.has(word))
+    .map(stem);
+}
+
+/** Body text only: no JSX blocks, link targets, or markdown punctuation. */
+function plainBody(mdx: string): string {
+  return mdx
+    .replace(/<[A-Z][\s\S]*?\/>/g, " ")
+    .replace(/<\/?[A-Za-z][^>]*>/g, " ")
+    .replace(/\]\([^)]*\)/g, "] ")
+    .replace(/[#*_>`[\]]/g, " ");
+}
+
+type TermVector = Map<string, number>;
+
+function weightedTerms(article: Article): TermVector {
+  const counts: TermVector = new Map();
+  const add = (text: string, weight: number) => {
+    for (const term of tokenize(text)) counts.set(term, (counts.get(term) ?? 0) + weight);
+  };
+  const headings = article.content
+    .split("\n")
+    .filter((line) => /^#{2,3}\s/.test(line))
+    .join(" ");
+
+  // What an article is called says more about its subject than a passing
+  // mention in the body, so the title and address count for more.
+  add(article.frontmatter.title, 4);
+  add(article.slug, 3);
+  add(article.frontmatter.dek, 2);
+  add(headings, 2);
+  add(plainBody(article.content), 1);
+  return counts;
+}
+
+function buildRelatedIndex(): Map<string, Article[]> {
+  const articles = listAllArticles(HUBS.map((hub) => hub.slug));
+  const keyOf = (article: Article) => `${article.hub}/${article.slug}`;
+  const termCounts = articles.map(weightedTerms);
+
+  // A term found in few articles tells them apart; one found in most does not.
+  const documentFrequency = new Map<string, number>();
+  for (const counts of termCounts) {
+    for (const term of counts.keys()) {
+      documentFrequency.set(term, (documentFrequency.get(term) ?? 0) + 1);
+    }
+  }
+
+  const vectors = termCounts.map((counts) => {
+    const vector: TermVector = new Map();
+    let sumOfSquares = 0;
+    for (const [term, count] of counts) {
+      const rarity = Math.log(articles.length / (documentFrequency.get(term) ?? 1));
+      const value = (1 + Math.log(count)) * rarity;
+      vector.set(term, value);
+      sumOfSquares += value * value;
+    }
+    return { vector, length: Math.sqrt(sumOfSquares) || 1 };
+  });
+
+  const index = new Map<string, Article[]>();
+  articles.forEach((article, i) => {
+    const scored = articles
+      .map((other, j) => {
+        if (i === j) return { other, score: -1 };
+        let dot = 0;
+        for (const [term, value] of vectors[i].vector) {
+          const otherValue = vectors[j].vector.get(term);
+          if (otherValue) dot += value * otherValue;
+        }
+        const similarity = dot / (vectors[i].length * vectors[j].length);
+        // A small lean towards the same topic area, so a close match in
+        // another hub still wins over a loose one in this hub.
+        return { other, score: other.hub === article.hub ? similarity * 1.15 : similarity };
+      })
+      .sort((a, b) => b.score - a.score || keyOf(a.other).localeCompare(keyOf(b.other)));
+    index.set(
+      keyOf(article),
+      scored.filter((entry) => entry.score > 0).map((entry) => entry.other)
+    );
+  });
+  return index;
+}
+
+let relatedIndex: Map<string, Article[]> | null = null;
+
+/**
+ * The articles closest in subject to the given one, from any hub, ranked by
+ * how much distinctive vocabulary they share. (This used to return the three
+ * most recently updated articles in the same hub, which showed the same
+ * three everywhere and never surfaced more than half the site.)
+ */
+export function getRelatedArticles(hub: HubSlug, currentSlug: string, limit = 3): Article[] {
+  // Rebuilt on every call in development so edits to content show up; built
+  // once for a production build.
+  if (!relatedIndex || process.env.NODE_ENV !== "production") {
+    relatedIndex = buildRelatedIndex();
+  }
+  return (relatedIndex.get(`${hub}/${currentSlug}`) ?? []).slice(0, limit);
 }
 
 /**

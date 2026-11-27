@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <LegalPage title="Privacy Policy" updatedAt="August 1, 2026">
+    <LegalPage title="Privacy Policy" updatedAt="November 27, 2026">
       <p>
         This Privacy Policy explains what information Colon Polyps Guide
         (&ldquo;the Site,&rdquo; &ldquo;we,&rdquo; &ldquo;us&rdquo;) collects when you visit, and how that
@@ -27,13 +27,16 @@ export default function PrivacyPolicyPage() {
           Analytics.
         </li>
         <li>
-          <strong>Cookies and similar technologies:</strong> used for
-          analytics, remembering your cookie preferences, and, where
-          permitted, ad personalization through our advertising partners.
+          <strong>Cookies and browser storage:</strong> if you accept the
+          cookie prompt, Google Analytics sets cookies in your browser, and
+          when ads are shown on the Site our advertising partners may set
+          cookies for ad personalization. Your answer to the cookie prompt is
+          kept in your browser&apos;s local storage, not in a cookie, so the
+          Site can remember it on your next visit.
         </li>
         <li>
           <strong>Information you provide directly:</strong> such as your
-          email address, if you contact us or subscribe to updates.
+          email address, if you email us.
         </li>
       </ul>
 
@@ -49,7 +52,9 @@ export default function PrivacyPolicyPage() {
       <p>
         We only load Google Analytics and ad-personalization cookies after
         you accept our cookie prompt. You can change your choice at any time
-        using the &ldquo;Cookie Preferences&rdquo; link in the site footer. Vercel
+        using the &ldquo;Cookie Preferences&rdquo; link in the site footer. If you
+        decline after having accepted, the Site stops sending data to Google
+        Analytics and removes the Google Analytics cookies it set. Vercel
         Analytics does not use cookies and runs regardless of your choice, as
         it collects only aggregated, non-identifying traffic data.
       </p>
@@ -57,9 +62,19 @@ export default function PrivacyPolicyPage() {
       <h2>Third parties</h2>
       <p>
         We share data with the service providers named above (Google
-        Analytics, Vercel, Sovrn Ad Exchange, Amazon Associates) strictly to
-        operate analytics, advertising, and affiliate tracking on our
-        behalf. We do not sell your personal information.
+        Analytics, Vercel, Sovrn Ad Exchange, Amazon Associates) to operate
+        analytics, advertising, and affiliate tracking. When you follow a
+        link to Amazon, Amazon may set its own cookies under its own privacy
+        policy.
+      </p>
+      <p>
+        We do not sell your personal information for money. When ads are
+        shown on the Site, our advertising partners may use cookies to choose
+        ads based on your activity on this and other sites. Some US state
+        privacy laws treat that as &ldquo;sharing&rdquo; or a &ldquo;sale&rdquo; of personal
+        information. Those cookies are set only if you accept the cookie
+        prompt, and you can opt out at any time by choosing Decline under
+        &ldquo;Cookie Preferences&rdquo; in the site footer.
       </p>
 
       <h2>Your rights</h2>

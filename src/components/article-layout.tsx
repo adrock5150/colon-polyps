@@ -36,8 +36,8 @@ export function ArticleLayout({ article, children }: { article: Article; childre
       <h1 className="mt-2 font-heading text-3xl font-bold uppercase leading-tight text-foreground sm:text-4xl">
         {frontmatter.title}
       </h1>
-      <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">{frontmatter.dek}</p>
-      <div className="mt-4 flex flex-wrap items-center gap-3 font-mono text-xs text-muted-foreground">
+      <p className="mt-4 max-w-2xl text-xl leading-relaxed text-muted-foreground">{frontmatter.dek}</p>
+      <div className="mt-4 flex flex-wrap items-center gap-3 font-mono text-sm text-muted-foreground">
         <span>Updated {formatDate(frontmatter.updatedAt)}</span>
         <span aria-hidden>&middot;</span>
         <span className="tabular-nums">{article.readingTimeMinutes} min read</span>
@@ -75,7 +75,7 @@ export function ArticleLayout({ article, children }: { article: Article; childre
           {frontmatter.sources && frontmatter.sources.length > 0 ? (
             <section className="mt-12 border-t-2 border-primary pt-6">
               <h2 className="font-heading text-lg font-bold uppercase text-foreground">Sources</h2>
-              <ul className="mt-3 space-y-2.5 text-sm text-muted-foreground">
+              <ul className="mt-4 max-w-measure space-y-3 text-base leading-relaxed text-muted-foreground">
                 {frontmatter.sources.map((source, i) => (
                   <li key={source.url} className="flex items-start gap-2.5">
                     <ChartBadge n={i + 1} variant="outline" className="mt-0.5 size-5 text-[10px]" />

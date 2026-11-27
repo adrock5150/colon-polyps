@@ -26,10 +26,11 @@ export function ConsentBanner() {
           for details.
         </p>
         <div className="flex shrink-0 gap-2">
-          <Button variant="outline" size="sm" onClick={decline}>
+          {/* 44px tall: the smallest size that is easy to hit with a thumb. */}
+          <Button variant="outline" className="h-11 px-5 text-sm" onClick={decline}>
             Decline
           </Button>
-          <Button size="sm" onClick={accept}>
+          <Button className="h-11 px-5 text-sm" onClick={accept}>
             Accept
           </Button>
         </div>

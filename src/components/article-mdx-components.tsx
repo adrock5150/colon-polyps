@@ -14,23 +14,43 @@ import { DisclaimerCallout } from "@/components/disclaimer-callout";
 import { FaqSection } from "@/components/faq-section";
 import { AdSlot } from "@/components/ad-slot";
 
+// Running text is 18px on a 32px line, held to `max-w-measure` (about 72
+// characters a line): the readers are mostly 45 and over, and the content
+// column is wide enough that unconstrained lines ran past 95 characters.
+// Tables and the comparison table keep the full column width.
 export const articleMdxComponents: MDXComponents = {
   h2: ({ children, ...props }) => (
-    <h2 {...props} className="mt-10 mb-4 font-heading text-2xl font-bold uppercase text-foreground scroll-mt-24">
+    <h2
+      {...props}
+      className="mt-12 mb-4 max-w-measure font-heading text-2xl font-bold uppercase leading-tight text-foreground scroll-mt-24"
+    >
       {children}
     </h2>
   ),
   h3: ({ children, ...props }) => (
-    <h3 {...props} className="mt-8 mb-3 font-heading text-xl font-semibold text-foreground scroll-mt-24">
+    <h3
+      {...props}
+      className="mt-8 mb-3 max-w-measure font-heading text-xl font-semibold leading-snug text-foreground scroll-mt-24"
+    >
       {children}
     </h3>
   ),
-  p: ({ children }) => <p className="mb-5 leading-7 text-foreground/90">{children}</p>,
-  ul: ({ children }) => <ul className="mb-5 ml-5 list-disc space-y-2 text-foreground/90">{children}</ul>,
-  ol: ({ children }) => <ol className="mb-5 ml-5 list-decimal space-y-2 text-foreground/90">{children}</ol>,
-  li: ({ children }) => <li className="leading-7">{children}</li>,
+  p: ({ children }) => (
+    <p className="mb-6 max-w-measure text-lg leading-8 text-foreground/90">{children}</p>
+  ),
+  ul: ({ children }) => (
+    <ul className="mb-6 ml-5 max-w-measure list-disc space-y-2.5 text-lg text-foreground/90">
+      {children}
+    </ul>
+  ),
+  ol: ({ children }) => (
+    <ol className="mb-6 ml-5 max-w-measure list-decimal space-y-2.5 text-lg text-foreground/90">
+      {children}
+    </ol>
+  ),
+  li: ({ children }) => <li className="leading-8">{children}</li>,
   blockquote: ({ children }) => (
-    <blockquote className="my-6 border border-border bg-secondary/40 px-5 py-4 italic text-foreground/85">
+    <blockquote className="my-6 max-w-measure border border-border bg-secondary/40 px-5 py-4 text-lg italic leading-8 text-foreground/85">
       {children}
     </blockquote>
   ),
@@ -39,9 +59,9 @@ export const articleMdxComponents: MDXComponents = {
       {children}
     </a>
   ),
-  img: ({ alt = "", ...props }) => (
+  img: ({ alt = "", src, ...props }) => (
     // eslint-disable-next-line @next/next/no-img-element
-    <img alt={alt} {...props} className="my-6 w-full border border-border" loading="lazy" />
+    <img {...props} src={src} alt={alt} className="my-6 w-full border border-border" loading="lazy" />
   ),
   table: ({ children }) => (
     <div className="my-8 overflow-x-auto border border-border">

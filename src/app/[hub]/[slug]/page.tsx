@@ -4,17 +4,42 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 import { HUBS, getHub, type HubSlug } from "@/lib/hubs";
-import { getArticle, listArticleSlugs } from "@/lib/content";
+import { getArticle, listArticles } from "@/lib/content";
 import { ArticleLayout } from "@/components/article-layout";
 import { articleMdxComponents } from "@/components/article-mdx-components";
-import { SITE_URL, articleJsonLd, breadcrumbJsonLd, serializeJsonLd } from "@/lib/seo";
+import {
+  SITE_URL,
+  articleJsonLd,
+  articleUrl,
+  breadcrumbJsonLd,
+  openGraphFor,
+  pageTitle,
+  serializeJsonLd,
+} from "@/lib/seo";
 
 type Params = { hub: string; slug: string };
 
+// A draft (`draft: true` in the frontmatter) can be opened while writing it
+// with `npm run dev`, and is left out of a production build altogether.
+const SHOW_DRAFTS = process.env.NODE_ENV !== "production";
+
+// Only the addresses listed below exist. Anything else is a 404, not a page
+// rendered on request, so a draft cannot be reached by guessing its address.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return HUBS.flatMap((hub) =>
-    listArticleSlugs(hub.slug).map((slug) => ({ hub: hub.slug, slug }))
+    listArticles(hub.slug, { includeDrafts: SHOW_DRAFTS }).map((article) => ({
+      hub: hub.slug,
+      slug: article.slug,
+    }))
   );
+}
+
+function getVisibleArticle(hub: HubSlug, slug: string) {
+  const article = getArticle(hub, slug);
+  if (!article || (article.frontmatter.draft && !SHOW_DRAFTS)) return null;
+  return article;
 }
 
 export async function generateMetadata({
@@ -26,22 +51,24 @@ export async function generateMetadata({
   const hub = getHub(hubSlug);
   if (!hub) return {};
 
-  const article = getArticle(hub.slug, slug);
+  const article = getVisibleArticle(hub.slug, slug);
   if (!article) return {};
 
-  const url = `${SITE_URL}/${article.hub}/${article.slug}`;
+  const url = articleUrl(article);
+  const { title, seoTitle, dek, heroImage, updatedAt } = article.frontmatter;
 
   return {
-    title: article.frontmatter.title,
-    description: article.frontmatter.dek,
+    title: pageTitle(seoTitle ?? title),
+    description: dek,
     alternates: {
       canonical: url,
     },
     openGraph: {
-      title: article.frontmatter.title,
-      description: article.frontmatter.dek,
-      images: article.frontmatter.heroImage ? [article.frontmatter.heroImage] : undefined,
+      ...openGraphFor({ title, description: dek, url }),
       type: "article",
+      modifiedTime: updatedAt,
+      // With no photo, the share image comes from `opengraph-image.tsx`.
+      ...(heroImage ? { images: [heroImage] } : {}),
     },
   };
 }
@@ -51,13 +78,13 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
   const hub = getHub(hubSlug);
   if (!hub) notFound();
 
-  const article = getArticle(hub.slug as HubSlug, slug);
+  const article = getVisibleArticle(hub.slug as HubSlug, slug);
   if (!article) notFound();
 
   const breadcrumbLd = breadcrumbJsonLd([
     { name: "Home", url: SITE_URL },
     { name: hub.navLabel, url: `${SITE_URL}/${hub.slug}` },
-    { name: article.frontmatter.title, url: `${SITE_URL}/${article.hub}/${article.slug}` },
+    { name: article.frontmatter.title, url: articleUrl(article) },
   ]);
 
   return (

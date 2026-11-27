@@ -24,7 +24,7 @@ salesy. The whole site is built as a numbered series of these charts.
 - **First-viewport proof:** grid-ruled paper ground, a numbered callout
   badge, condensed bold-caps title. It should read like a real reference
   chart within the first second, not like a template.
-- **Cross-surface reach:** each of the 4 hubs is "Chart N" in the series
+- **Cross-surface reach:** each of the 6 hubs is "Chart N" in the series
   (see Hub numbering below); articles are sections within a chart; sourced
   claims are numbered legend entries, not decorative bullets.
 - **Honest risk:** the numbered-badge motif is close to the banned
@@ -65,6 +65,13 @@ Tailwind's `@theme inline` mapping.
 - **Mono:** IBM Plex Mono, used narrowly for actual measurements/counts
   (the evidence-board source count, dates in data-like contexts) — never as
   a "technical" costume elsewhere.
+- **Reading size:** running text in articles, hub intros and legal pages is
+  18px on a 32px line (`text-lg leading-8`), held to `max-w-measure` (38rem, about 72
+  characters a line). The readers are mostly 45 and over; do not drop body
+  copy back to 16px or let it run the full column. Tables and the
+  comparison table keep the full column width. Secondary text (sources,
+  callouts, table cells) is 16px; 14px is for footer links, labels and the
+  table of contents only.
 
 ## Signature motifs
 
@@ -82,10 +89,33 @@ Tailwind's `@theme inline` mapping.
 - `shadcn/ui` primitives stay, re-themed to the tokens above (sharp
   corners, blue focus rings, no rounded pill buttons).
 - Custom components: `SiteHeader`/`MobileNav`, `SiteFooter`, `HubHero`
-  (now "Chart N" framing), `ArticleCard`, `ArticleLayout` +
+  (now "Chart N" framing), `ArticleCard`, `ArticleIndex`, `ArticleLayout` +
   `TableOfContents` (numbered legend markers), `DisclaimerCallout` (numbered
   badge, not a colored border), `ComparisonTable`, `AffiliateButton`,
   `AdSlot`, `EvidenceBoard`, `ConsentBanner`.
+- **`ArticleIndex`** is the list on hub pages: a ruled index, one row per
+  article (title, then its one-line summary), under a plain heading. A hub
+  page is its intro paragraph, a "Start here" index of the two or three
+  articles named in `hubs.ts`, and a "More articles" index of the rest,
+  A to Z. Rows carry no numbers (the order is not a ranking) and no cards.
+  `ArticleCard` grids are for the home page, where a few picks are shown,
+  not for listing a whole hub.
+- **Share images** (`src/lib/share-image.tsx`, drawn by the
+  `opengraph-image.tsx` file beside each route): the page title on
+  grid-ruled chart paper, with the hub's chart badge, hub name and site
+  address along a blue bottom rule. They use the font that ships with
+  `next/og`, because the project carries no font file for Oswald.
+
+## Accessibility floor
+
+- **Skip link:** "Skip to main content" is the first focusable element on
+  every page (`.skip-link` in `globals.css`), hidden until focused.
+- **Focus:** every link and control shows a 2px chart-blue outline on
+  keyboard focus (`:focus-visible` in `globals.css`). Do not remove an
+  outline without putting an equally visible ring in its place.
+- **Tap targets:** anything tapped on a phone is at least 44px tall: the
+  menu button, consent buttons, footer links, hub chips on the home page,
+  and affiliate buttons. Links inside a sentence are exempt.
 
 ## Craft-floor commitments carried into this world
 

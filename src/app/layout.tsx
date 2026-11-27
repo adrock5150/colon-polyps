@@ -6,7 +6,7 @@ import { ConsentBanner } from "@/components/consent-banner";
 import { SiteAnalytics } from "@/components/analytics";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { organizationJsonLd } from "@/lib/seo";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, serializeJsonLd, siteJsonLd } from "@/lib/seo";
 
 const headingFont = Oswald({
   variable: "--font-heading",
@@ -27,15 +27,26 @@ const monoFont = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://colon-polyps.com"),
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
   title: {
     default: "Colon Polyps Guide — Polyps, Colon Cleansing & Prevention",
-    template: "%s | Colon Polyps Guide",
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "Independent, citation-backed information on colon polyps, colon cleansing methods, and diet-based prevention.",
+  description: SITE_DESCRIPTION,
   alternates: {
     canonical: "/",
+  },
+  // Pages that set no `openGraph` of their own (the legal pages) get these,
+  // with their own title and description filled in by Next. The share image
+  // comes from the nearest `opengraph-image.tsx`.
+  openGraph: {
+    siteName: SITE_NAME,
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
   },
 };
 
@@ -48,11 +59,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(siteJsonLd()) }}
         />
+        {/* First thing a keyboard or screen-reader user reaches: jumps past
+            the header and navigation. Hidden until it has focus. */}
+        <a href="#main" className="skip-link">
+          Skip to main content
+        </a>
         <ConsentProvider>
           <SiteHeader />
-          <main className="flex-1">{children}</main>
+          <main id="main" tabIndex={-1} className="flex-1 outline-none">
+            {children}
+          </main>
           <SiteFooter />
           <ConsentBanner />
           <SiteAnalytics />

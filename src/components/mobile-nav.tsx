@@ -21,8 +21,8 @@ export function MobileNav() {
     <div className="xl:hidden">
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger asChild>
-          <Button variant="ghost" size="icon" aria-label="Open menu">
-            <Menu className="size-5" />
+          <Button variant="ghost" size="icon" aria-label="Open menu" className="size-11">
+            <Menu className="size-6" />
           </Button>
         </SheetTrigger>
         <SheetContent side="right">
@@ -35,7 +35,7 @@ export function MobileNav() {
                 key={hub.slug}
                 href={`/${hub.slug}`}
                 onClick={() => setOpen(false)}
-                className="flex items-center gap-2.5 px-2 py-2.5 text-base font-medium text-foreground/85 transition-colors hover:bg-secondary hover:text-primary"
+                className="flex min-h-12 items-center gap-2.5 px-2 py-2.5 text-base font-medium text-foreground/85 transition-colors hover:bg-secondary hover:text-primary"
               >
                 <ChartBadge n={hub.chartNumber} />
                 {hub.navLabel}

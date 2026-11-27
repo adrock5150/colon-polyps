@@ -22,12 +22,12 @@ export function SiteFooter() {
 
           <div>
             <h3 className="font-mono text-xs font-semibold uppercase tracking-wide text-foreground">Topics</h3>
-            <ul className="mt-3 space-y-2">
+            <ul className="mt-1">
               {HUBS.map((hub) => (
                 <li key={hub.slug}>
                   <Link
                     href={`/${hub.slug}`}
-                    className="flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
+                    className="inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
                   >
                     <ChartBadge n={hub.chartNumber} variant="outline" className="size-5 text-[10px]" />
                     {hub.navLabel}
@@ -39,29 +39,29 @@ export function SiteFooter() {
 
           <div>
             <h3 className="font-mono text-xs font-semibold uppercase tracking-wide text-foreground">About &amp; Policies</h3>
-            <ul className="mt-3 space-y-2">
+            <ul className="mt-1">
               <li>
-                <Link href="/about" className="text-sm text-muted-foreground transition-colors hover:text-primary">
+                <Link href="/about" className="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-primary">
                   About This Site
                 </Link>
               </li>
               <li>
-                <Link href="/medical-disclaimer" className="text-sm text-muted-foreground transition-colors hover:text-primary">
+                <Link href="/medical-disclaimer" className="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-primary">
                   Medical Disclaimer
                 </Link>
               </li>
               <li>
-                <Link href="/affiliate-disclosure" className="text-sm text-muted-foreground transition-colors hover:text-primary">
+                <Link href="/affiliate-disclosure" className="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-primary">
                   Affiliate Disclosure
                 </Link>
               </li>
               <li>
-                <Link href="/privacy-policy" className="text-sm text-muted-foreground transition-colors hover:text-primary">
+                <Link href="/privacy-policy" className="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-primary">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link href="/terms" className="text-sm text-muted-foreground transition-colors hover:text-primary">
+                <Link href="/terms" className="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-primary">
                   Terms of Use
                 </Link>
               </li>
@@ -70,7 +70,7 @@ export function SiteFooter() {
 
           <div>
             <h3 className="font-mono text-xs font-semibold uppercase tracking-wide text-foreground">Privacy</h3>
-            <ul className="mt-3 space-y-2">
+            <ul className="mt-1">
               <li>
                 <CookiePreferencesLink />
               </li>

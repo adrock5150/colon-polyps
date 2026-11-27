@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BookOpenCheck } from "lucide-react";
 import { HUBS } from "@/lib/hubs";
@@ -5,6 +6,17 @@ import { collectCitedSources, listAllArticles } from "@/lib/content";
 import { ArticleCard } from "@/components/article-card";
 import { ChartBadge } from "@/components/chart-badge";
 import { EvidenceBoard } from "@/components/evidence-board";
+import { SITE_DESCRIPTION, SITE_URL, openGraphFor } from "@/lib/seo";
+
+// The title and description come from the root layout. This only adds the
+// page's own address to the share tags.
+export const metadata: Metadata = {
+  openGraph: openGraphFor({
+    title: "Colon Polyps Guide — Polyps, Colon Cleansing & Prevention",
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+  }),
+};
 
 function FeaturedCard({
   href,
@@ -54,7 +66,7 @@ export default function Home() {
               <Link
                 key={hub.slug}
                 href={`/${hub.slug}`}
-                className="inline-flex items-center gap-2.5 border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
+                className="inline-flex min-h-11 items-center gap-2.5 border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
               >
                 <ChartBadge n={hub.chartNumber} />
                 {hub.navLabel}

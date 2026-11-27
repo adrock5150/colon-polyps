@@ -1,33 +1,151 @@
 import type { Article } from "@/lib/content";
+import type { Hub } from "@/lib/hubs";
 
 export const SITE_URL = "https://colon-polyps.com";
-const SITE_NAME = "Colon Polyps Guide";
+export const SITE_NAME = "Colon Polyps Guide";
+export const SITE_DESCRIPTION =
+  "Independent, citation-backed information on colon polyps, colon cleansing methods, screening, and diet-based prevention.";
+
+const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
+
+// The root layout adds this to every page title. Search results show about
+// 60 characters of a title, and most article titles pass that once the
+// suffix is on.
+const TITLE_SUFFIX = ` | ${SITE_NAME}`;
+const MAX_TITLE_LENGTH = 60;
+
+/**
+ * The `<title>` for a page: the given title with the site name after it
+ * when the two fit in a search result, and the title on its own when they
+ * do not. (Search results show the site name on its own line either way.)
+ */
+export function pageTitle(title: string): string | { absolute: string } {
+  return title.length + TITLE_SUFFIX.length > MAX_TITLE_LENGTH ? { absolute: title } : title;
+}
+
+/**
+ * Open Graph fields for a page. A page's `openGraph` replaces the root
+ * layout's rather than adding to it, so the site name and locale have to be
+ * repeated on every page that sets its own; this keeps them in one place.
+ */
+export function openGraphFor(page: { title: string; description: string; url: string }) {
+  return {
+    title: page.title,
+    description: page.description,
+    url: page.url,
+    siteName: SITE_NAME,
+    locale: "en_US",
+    type: "website" as const,
+  };
+}
+
+export function articleUrl(article: Article): string {
+  return `${SITE_URL}/${article.hub}/${article.slug}`;
+}
+
+/** Short reference to the site's own Organization entry, defined in `siteJsonLd`. */
+function organizationRef() {
+  return { "@type": "Organization", "@id": ORGANIZATION_ID, name: SITE_NAME, url: SITE_URL };
+}
+
+/**
+ * Site-wide structured data, printed once in the root layout: who publishes
+ * the site, and the site itself (which is where search engines take the
+ * site name they show above a result).
+ */
+export function siteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": ORGANIZATION_ID,
+        name: SITE_NAME,
+        url: SITE_URL,
+        description: SITE_DESCRIPTION,
+        logo: {
+          "@type": "ImageObject",
+          url: `${SITE_URL}/apple-icon`,
+          width: 180,
+          height: 180,
+        },
+        // sameAs should be added once real social/verification profiles exist.
+        // Do not fabricate profiles for schema markup.
+      },
+      {
+        "@type": "WebSite",
+        "@id": WEBSITE_ID,
+        name: SITE_NAME,
+        url: SITE_URL,
+        description: SITE_DESCRIPTION,
+        inLanguage: "en-US",
+        publisher: { "@id": ORGANIZATION_ID },
+      },
+    ],
+  };
+}
 
 export function articleJsonLd(article: Article) {
-  const url = `${SITE_URL}/${article.hub}/${article.slug}`;
+  const url = articleUrl(article);
+  const { frontmatter } = article;
 
   return {
     "@context": "https://schema.org",
-    "@type": "MedicalWebPage",
+    // Product pages compare products from their labels. They are not medical
+    // pages, and they are not reviews: nothing was tested, so they must never
+    // be marked up as `Review` or carry a rating.
+    "@type": article.hub === "product-reviews" ? "Article" : "MedicalWebPage",
     "@id": url,
     url,
-    name: article.frontmatter.title,
-    description: article.frontmatter.dek,
-    dateModified: article.frontmatter.updatedAt,
-    image: article.frontmatter.heroImage
-      ? `${SITE_URL}${article.frontmatter.heroImage}`
-      : undefined,
+    mainEntityOfPage: url,
+    headline: frontmatter.title,
+    name: frontmatter.title,
+    description: frontmatter.dek,
+    inLanguage: "en-US",
+    // Only the date of the last update is recorded for each article. There
+    // is no `datePublished` because the original dates were not kept; do not
+    // invent one.
+    dateModified: frontmatter.updatedAt,
+    image: frontmatter.heroImage ? `${SITE_URL}${frontmatter.heroImage}` : `${url}/opengraph-image`,
     isAccessibleForFree: true,
-    publisher: {
-      "@type": "Organization",
-      name: SITE_NAME,
-      url: SITE_URL,
-    },
-    citation: article.frontmatter.sources?.map((source) => ({
+    isPartOf: { "@id": WEBSITE_ID },
+    // The site is published without named authors or a clinical reviewer, so
+    // the author is the publication itself. Do not add a person here unless
+    // a real one wrote or reviewed the page.
+    author: organizationRef(),
+    publisher: organizationRef(),
+    citation: frontmatter.sources?.map((source) => ({
       "@type": "CreativeWork",
       name: source.label,
       url: source.url,
     })),
+  };
+}
+
+/** A hub page: a collection, with its articles as an ordered list. */
+export function hubJsonLd(hub: Hub, articles: Article[]) {
+  const url = `${SITE_URL}/${hub.slug}`;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": url,
+    url,
+    name: hub.title,
+    description: hub.dek,
+    inLanguage: "en-US",
+    isPartOf: { "@id": WEBSITE_ID },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: articles.length,
+      itemListElement: articles.map((article, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: article.frontmatter.title,
+        url: articleUrl(article),
+      })),
+    },
   };
 }
 
@@ -50,21 +168,4 @@ export function breadcrumbJsonLd(items: { name: string; url: string }[]) {
  */
 export function serializeJsonLd(jsonLd: object): string {
   return JSON.stringify(jsonLd).replace(/</g, "\\u003c");
-}
-
-export function organizationJsonLd() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: SITE_NAME,
-    url: SITE_URL,
-    description:
-      "Independent, citation-backed information on colon polyps, colon cleansing methods, screening, and diet-based prevention.",
-    logo: {
-      "@type": "ImageObject",
-      url: `${SITE_URL}/favicon.ico`,
-    },
-    // sameAs should be added once real social/verification profiles exist.
-    // Do not fabricate profiles for schema markup.
-  };
 }

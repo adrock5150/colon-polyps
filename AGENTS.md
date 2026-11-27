@@ -35,26 +35,44 @@ can do).
    `colon-cleansing/`, `diet-prevention/`, or `product-reviews/`.
 2. Add a new `<slug>.mdx` file. Frontmatter fields (see
    `src/lib/content.ts` for the full type):
-   - `title`, `dek` (one-sentence subhead), `updatedAt` (ISO date)
+   - `title`, `dek` (one-sentence subhead), `updatedAt` (ISO date, in
+     quotes: `"2026-11-26"`)
+   - `seoTitle` (optional): a shorter title for the browser tab and search
+     results, for a `title` over about 60 characters. The page heading
+     still shows `title`.
    - `heroImage`, `heroImageAlt`, `imageAttribution` (optional but expected
      for anything using a real photo — always credit the source)
    - `sources`: array of `{ label, url }` — every medical claim should trace
      back to a source here (NIH, CDC, ACS, Mayo Clinic, or similarly
      reputable, not other blogs)
-   - `draft: true` to keep a page out of hub listings/sitemap while it's WIP
+   - `draft: true` while it's WIP. A draft opens under `npm run dev` and is
+     left out of the production build completely: no page, no listing, no
+     sitemap entry.
+
+   Every article is checked when it loads (`validateArticle` in
+   `src/lib/content.ts`). A missing `title` or `dek`, an unquoted or
+   malformed `updatedAt`, a source without an `https://` url, or leftover
+   text such as "TODO" or "placeholder" stops the build and names the file.
 3. Write the body as MDX. Available custom components (see
    `src/components/article-mdx-components.tsx`):
    - `<DisclaimerCallout>…</DisclaimerCallout>` for inline medical caveats
-   - `<ComparisonTable rows={[{ name, bestFor, asin }]} />` for Product
-     Reviews comparisons. It prints the affiliate disclosure above the
-     links itself. No prices: the Amazon Associates agreement does not
+   - `<ComparisonTable rows={[{ name, details, asin }]} />` for Product
+     Reviews comparisons. `details` says what the product is and how it
+     differs (form, dose, what it suits), from its label; it is not a
+     ranking. It prints the affiliate disclosure above the links itself. No prices: the Amazon Associates agreement does not
      allow hard-coded ones. Every `asin` must be a real 10-character ASIN
      that you have opened on Amazon and matched to `name`; anything else
      fails the build (`src/lib/affiliate.ts`).
    - `<AffiliateButton asin="..." label="..." />` for a single affiliate CTA
    - `<AdSlot zoneId="unique-id" />` for a Sovrn placement
-4. The page route, TOC, sources list, and JSON-LD are generated
-   automatically from the file — no route file to create per article.
+4. The page route, TOC, sources list, related articles, share image, and
+   JSON-LD are generated automatically from the file — no route file to
+   create per article. Related articles are picked by shared vocabulary
+   across all hubs (`getRelatedArticles`), so a new article needs no manual
+   linking to appear under others.
+5. The hub page lists the new article A to Z under "More articles". To put
+   it under "Start here" instead, add its slug to that hub's `startHere`
+   in `src/lib/hubs.ts`.
 
 ## Monetization config
 

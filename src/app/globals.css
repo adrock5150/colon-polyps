@@ -41,6 +41,9 @@
   --color-card: var(--card);
   --color-cta-foreground: var(--cta-foreground);
   --color-cta: var(--cta);
+  /* The reading measure: `max-w-measure` holds 18px running text to about 72
+     characters a line. */
+  --container-measure: 38rem;
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -137,6 +140,33 @@
   }
   html {
     @apply font-sans;
+  }
+  /* One clear focus ring for every link and control reached by keyboard.
+     Without this, text links showed no focus at all. Buttons keep their own
+     ring (they set `outline-none` and draw a box-shadow ring instead). */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* "Skip to main content": the first stop for a keyboard user, kept off
+     screen until it has focus. */
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    transform: translateY(-250%);
+  }
+  .skip-link:focus {
+    transform: translateY(0);
   }
 }
 

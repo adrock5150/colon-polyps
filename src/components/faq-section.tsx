@@ -31,7 +31,7 @@ export function FaqSection({ items }: { items: FaqItem[] }) {
         <h2 className="font-heading text-xl font-bold uppercase text-foreground">
           Frequently asked questions
         </h2>
-        <dl className="mt-5 space-y-5">
+        <dl className="mt-5 max-w-measure space-y-6 text-lg leading-8">
           {items.map((item, i) => (
             <div key={i}>
               <dt className="font-semibold text-foreground">{item.question}</dt>
