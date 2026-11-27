@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "src/app/globals.css"
+        ],
+        "createdAt": "2026-11-27T18:26:22.813Z",
+        "reason": "user confirmed: grid-ruled paper is the documented design in DESIGN.md"
+      }
+    ]
+  }
+}

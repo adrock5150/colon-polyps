@@ -14,11 +14,10 @@ type AdSlotProps = {
 };
 
 /**
- * Placeholder ad slot. Until NEXT_PUBLIC_SOVRN_SITE_ID is configured (and
- * the visitor has accepted analytics/ad cookies), this renders a clearly
- * labeled empty placeholder instead of loading any third-party script --
- * so the layout is real from day one without shipping a fake ad network
- * call.
+ * Ad slot. Renders nothing at all until NEXT_PUBLIC_SOVRN_SITE_ID is
+ * configured and the visitor has accepted analytics/ad cookies, so readers
+ * never see an empty "Advertisement" box. Once both are true it renders a
+ * labeled container for the Sovrn tag.
  */
 export function AdSlot({ zoneId, variant = "in-article", className }: AdSlotProps) {
   const { status } = useConsent();
@@ -31,6 +30,8 @@ export function AdSlot({ zoneId, variant = "in-article", className }: AdSlotProp
     // is set -- see AGENTS.md for the exact snippet Sovrn provides per zone.
   }, [canLoadAds, zoneId]);
 
+  if (!canLoadAds) return null;
+
   return (
     <div
       ref={containerRef}
@@ -39,7 +40,7 @@ export function AdSlot({ zoneId, variant = "in-article", className }: AdSlotProp
         variant === "sidebar" ? "h-64 w-full" : "my-8 h-24 w-full"
       } ${className ?? ""}`}
     >
-      {canLoadAds ? "Advertisement" : "Advertisement (enable ads via cookie preferences)"}
+      Advertisement
     </div>
   );
 }

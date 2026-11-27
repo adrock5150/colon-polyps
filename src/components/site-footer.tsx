@@ -38,8 +38,13 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-wide text-foreground">Policies</h3>
+            <h3 className="font-mono text-xs font-semibold uppercase tracking-wide text-foreground">About &amp; Policies</h3>
             <ul className="mt-3 space-y-2">
+              <li>
+                <Link href="/about" className="text-sm text-muted-foreground transition-colors hover:text-primary">
+                  About This Site
+                </Link>
+              </li>
               <li>
                 <Link href="/medical-disclaimer" className="text-sm text-muted-foreground transition-colors hover:text-primary">
                   Medical Disclaimer

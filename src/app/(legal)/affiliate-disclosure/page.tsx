@@ -5,6 +5,9 @@ import { LegalPage } from "@/components/legal-page";
 export const metadata: Metadata = {
   title: "Affiliate Disclosure",
   description: "How Colon Polyps Guide is funded, including our affiliate and advertising relationships.",
+  alternates: {
+    canonical: "https://colon-polyps.com/affiliate-disclosure",
+  },
 };
 
 export default function AffiliateDisclosurePage() {
@@ -32,8 +35,9 @@ export default function AffiliateDisclosurePage() {
         We may also participate in other affiliate or referral programs.
         When we link to a product or service through such a program, we may
         earn a commission if you make a purchase, again at no additional
-        cost to you. Affiliate links are typically marked with phrasing like
-        &ldquo;Check price&rdquo; or noted as sponsored where relevant.
+        cost to you. Affiliate links are labelled &ldquo;View on
+        Amazon&rdquo;, and a note saying we may earn a commission appears
+        directly above them.
       </p>
 
       <h2>Advertising</h2>
@@ -50,10 +54,11 @@ export default function AffiliateDisclosurePage() {
       <h2>Editorial independence</h2>
       <p>
         Affiliate and advertising relationships do not influence the factual
-        content of our articles. Product recommendations are based on our
-        own research and the criteria described in each article, not on
-        commission rates. We do not accept payment in exchange for positive
-        reviews.
+        content of our articles. We do not test products. Product
+        comparisons are based on each product&apos;s published label and
+        specifications and on the criteria described in each article, not
+        on commission rates. We do not accept payment in exchange for
+        positive reviews.
       </p>
     </LegalPage>
   );

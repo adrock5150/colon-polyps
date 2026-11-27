@@ -56,7 +56,7 @@ export const HUBS: Hub[] = [
     chartNumber: 6,
     navLabel: "Product Reviews",
     title: "Product Reviews",
-    dek: "Independent look at fiber supplements, at-home test kits, and other products readers ask about.",
+    dek: "How fiber supplements, laxatives, and other products readers ask about compare, based on their labels and the published evidence.",
   },
 ];
 

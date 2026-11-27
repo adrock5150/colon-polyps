@@ -7,6 +7,7 @@ const SITE_URL = "https://colon-polyps.com";
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: SITE_URL, changeFrequency: "weekly", priority: 1 },
+    { url: `${SITE_URL}/about`, changeFrequency: "yearly", priority: 0.5 },
     { url: `${SITE_URL}/medical-disclaimer`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_URL}/affiliate-disclosure`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_URL}/privacy-policy`, changeFrequency: "yearly", priority: 0.3 },

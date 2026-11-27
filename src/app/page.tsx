@@ -6,6 +6,32 @@ import { ArticleCard } from "@/components/article-card";
 import { ChartBadge } from "@/components/chart-badge";
 import { EvidenceBoard } from "@/components/evidence-board";
 
+function FeaturedCard({
+  href,
+  title,
+  description,
+}: {
+  href: string;
+  title: string;
+  description: string;
+}) {
+  return (
+    <Link
+      href={href}
+      className="group flex h-full flex-col border border-border bg-card p-5 transition-colors hover:border-primary"
+    >
+      <h3 className="font-heading text-base font-semibold uppercase leading-snug text-foreground">
+        {title}
+      </h3>
+      <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{description}</p>
+      <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">
+        Read
+        <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+      </span>
+    </Link>
+  );
+}
+
 export default function Home() {
   const allArticles = listAllArticles(HUBS.map((hub) => hub.slug));
   const recentArticles = allArticles.slice(0, 6);
@@ -42,6 +68,47 @@ export default function Home() {
       <EvidenceBoard sources={citedSources} />
 
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+        <div className="flex items-center justify-between">
+          <h2 className="font-heading text-2xl font-bold uppercase text-foreground">High-priority guides</h2>
+        </div>
+        <p className="mt-3 max-w-2xl text-muted-foreground">
+          The questions and comparisons most people search for first.
+        </p>
+        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <FeaturedCard
+            href="/product-reviews/best-fiber-supplements"
+            title="Choosing a Fiber Supplement"
+            description="How to choose a fiber supplement for regularity and what to look for on the label."
+          />
+          <FeaturedCard
+            href="/product-reviews/best-probiotics-colon-health"
+            title="Probiotics: What the Evidence Supports"
+            description="What guidelines say probiotics can and cannot do, and how well-known products differ."
+          />
+          <FeaturedCard
+            href="/colon-cleansing/at-home-colon-cleanse-kit-safety"
+            title="At-Home Colon Cleanse Kit Safety"
+            description="What cleanse kits claim, what the research says, and safer alternatives."
+          />
+          <FeaturedCard
+            href="/colon-cleansing/colon-hydrotherapy-risks"
+            title="Colon Hydrotherapy Risks"
+            description="Possible harms of colonic irrigation and when to avoid it entirely."
+          />
+          <FeaturedCard
+            href="/screening-diagnostics/when-to-start-screening"
+            title="When to Start Colon Cancer Screening"
+            description="Current age recommendations and how to decide which test fits your situation."
+          />
+          <FeaturedCard
+            href="/screening-diagnostics/fit-test-vs-colonoscopy"
+            title="FIT Test vs. Colonoscopy"
+            description="How stool-based screening compares to colonoscopy and what a positive FIT means."
+          />
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 border-t border-border">
         <div className="flex items-center justify-between">
           <h2 className="font-heading text-2xl font-bold uppercase text-foreground">Recently updated</h2>
         </div>

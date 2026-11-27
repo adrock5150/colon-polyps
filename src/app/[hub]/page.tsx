@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { SITE_URL, breadcrumbJsonLd, serializeJsonLd } from "@/lib/seo";
 import { HUBS, getHub, type HubSlug } from "@/lib/hubs";
 import { listArticles } from "@/lib/content";
 import { HubHero } from "@/components/hub-hero";
@@ -20,9 +21,14 @@ export async function generateMetadata({
   const hub = getHub(hubSlug);
   if (!hub) return {};
 
+  const url = `${SITE_URL}/${hub.slug}`;
+
   return {
     title: hub.title,
     description: hub.dek,
+    alternates: {
+      canonical: url,
+    },
   };
 }
 
@@ -33,8 +39,17 @@ export default async function HubPage({ params }: { params: Promise<Params> }) {
 
   const articles = listArticles(hub.slug as HubSlug);
 
+  const breadcrumbLd = breadcrumbJsonLd([
+    { name: "Home", url: SITE_URL },
+    { name: hub.navLabel, url: `${SITE_URL}/${hub.slug}` },
+  ]);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbLd) }}
+      />
       <HubHero hub={hub} />
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         {articles.length === 0 ? (

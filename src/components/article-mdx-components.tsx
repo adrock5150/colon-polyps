@@ -11,6 +11,7 @@ import {
 import { AffiliateButton } from "@/components/affiliate-cta";
 import { ComparisonTable } from "@/components/comparison-table";
 import { DisclaimerCallout } from "@/components/disclaimer-callout";
+import { FaqSection } from "@/components/faq-section";
 import { AdSlot } from "@/components/ad-slot";
 
 export const articleMdxComponents: MDXComponents = {
@@ -56,5 +57,6 @@ export const articleMdxComponents: MDXComponents = {
   AffiliateButton,
   ComparisonTable,
   DisclaimerCallout,
+  FaqSection,
   AdSlot,
 };

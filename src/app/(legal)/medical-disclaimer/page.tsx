@@ -5,6 +5,9 @@ import { LegalPage } from "@/components/legal-page";
 export const metadata: Metadata = {
   title: "Medical Disclaimer",
   description: "Important information about the limits of the medical content on Colon Polyps Guide.",
+  alternates: {
+    canonical: "https://colon-polyps.com/medical-disclaimer",
+  },
 };
 
 export default function MedicalDisclaimerPage() {

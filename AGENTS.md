@@ -45,8 +45,12 @@ can do).
 3. Write the body as MDX. Available custom components (see
    `src/components/article-mdx-components.tsx`):
    - `<DisclaimerCallout>…</DisclaimerCallout>` for inline medical caveats
-   - `<ComparisonTable rows={[{ name, bestFor, priceRange, asin }]} />` for
-     Product Reviews comparisons
+   - `<ComparisonTable rows={[{ name, bestFor, asin }]} />` for Product
+     Reviews comparisons. It prints the affiliate disclosure above the
+     links itself. No prices: the Amazon Associates agreement does not
+     allow hard-coded ones. Every `asin` must be a real 10-character ASIN
+     that you have opened on Amazon and matched to `name`; anything else
+     fails the build (`src/lib/affiliate.ts`).
    - `<AffiliateButton asin="..." label="..." />` for a single affiliate CTA
    - `<AdSlot zoneId="unique-id" />` for a Sovrn placement
 4. The page route, TOC, sources list, and JSON-LD are generated
@@ -64,9 +68,15 @@ and fill in:
   `src/components/ad-slot.tsx`'s `useEffect` once you have it)
 - `NEXT_PUBLIC_GA_MEASUREMENT_ID` — GA4 measurement ID
 
-`ComparisonTable` rows currently use `"REPLACE_WITH_ASIN"` placeholders in
-`content/product-reviews/best-fiber-supplements.mdx` — swap in real ASINs
-once you know which specific products to link.
+Until `NEXT_PUBLIC_AMAZON_ASSOCIATES_TAG` is set, product links are plain
+Amazon links and the note above each table says only that the links go to
+Amazon. Once the tag is set, the note switches to the commission
+disclosure. `AdSlot` renders nothing until `NEXT_PUBLIC_SOVRN_SITE_ID` is
+set and the visitor has accepted cookies.
+
+Product pages compare products from their labels; nothing is tested. Do
+not write "best", "we tested", or "we recommend" on them, and do not make
+a health claim the cited sources do not support.
 
 ## Legal pages
 
@@ -77,6 +87,12 @@ familiar with FTC affiliate-disclosure rules and health-content liability
 before the site goes live with real traffic.
 
 ## Images
+
+Hero photos are currently switched off site-wide by `SHOW_HERO_IMAGES` in
+`src/lib/content.ts`, because 11 photos were being reused across 54
+articles and most did not match their page. The frontmatter and image
+files are still there. Give each article a photo that fits it before
+turning the flag back on.
 
 Real, sourced images are in `public/images/<hub>/`, each with an
 `ATTRIBUTION.md` noting the exact public-domain/CC source. Any hub/article

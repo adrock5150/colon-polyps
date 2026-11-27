@@ -15,9 +15,7 @@ export function ArticleCard({ article }: { article: Article }) {
           alt={article.frontmatter.heroImageAlt ?? ""}
           className="h-44 w-full border-b border-border object-cover"
         />
-      ) : (
-        <div className="chart-grid h-44 w-full border-b border-border bg-secondary" aria-hidden />
-      )}
+      ) : null}
       <div className="flex flex-1 flex-col p-5">
         <h3 className="font-heading text-lg font-bold uppercase leading-snug text-foreground">
           {article.frontmatter.title}

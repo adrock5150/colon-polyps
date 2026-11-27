@@ -34,6 +34,9 @@ export const metadata: Metadata = {
   },
   description:
     "Independent, citation-backed information on colon polyps, colon cleansing methods, and diet-based prevention.",
+  alternates: {
+    canonical: "/",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

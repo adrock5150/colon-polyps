@@ -4,6 +4,9 @@ import { LegalPage } from "@/components/legal-page";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description: "How Colon Polyps Guide collects, uses, and protects visitor information.",
+  alternates: {
+    canonical: "https://colon-polyps.com/privacy-policy",
+  },
 };
 
 export default function PrivacyPolicyPage() {

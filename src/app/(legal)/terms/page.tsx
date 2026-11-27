@@ -5,6 +5,9 @@ import { LegalPage } from "@/components/legal-page";
 export const metadata: Metadata = {
   title: "Terms of Use",
   description: "The terms that govern your use of Colon Polyps Guide.",
+  alternates: {
+    canonical: "https://colon-polyps.com/terms",
+  },
 };
 
 export default function TermsPage() {
