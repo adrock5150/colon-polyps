@@ -30,12 +30,28 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
+    // Articles merged into another page: [old path, page that replaced it].
+    const merged: [string, string][] = [
+      ["/colon-polyps/types-of-colon-polyps", "/colon-polyps/what-is-a-colon-polyp"],
+      ["/colon-polyps/polyp-size-number-cancer-risk", "/colon-polyps/adenomatous-polyps-cancer-risk"],
+      ["/colon-cleansing/at-home-colon-cleanse-kit-safety", "/colon-cleansing/do-colon-cleanses-work"],
+      ["/diet-prevention/calcium-evidence", "/diet-prevention/calcium-vitamin-d-colon-health"],
+      ["/diet-prevention/vitamin-d-evidence", "/diet-prevention/calcium-vitamin-d-colon-health"],
+      ["/diet-prevention/whole-grains-legumes-colon", "/diet-prevention/fiber-and-colon-polyp-risk"],
+      ["/diet-prevention/hydration-bowel-regularity", "/colon-cleansing/natural-ways-to-stay-regular"],
+      ["/screening-diagnostics/colonoscopy-prep-options", "/screening-diagnostics/how-to-prepare-for-colonoscopy"],
+    ];
     return [
+      // The project's own Vercel address serves the same site; send it to the
+      // real domain so only one copy can be indexed. Preview and branch
+      // deployments have other host names and are not affected.
       {
-        source: "/colon-polyps/types-of-colon-polyps",
-        destination: "/colon-polyps/what-is-a-colon-polyp",
+        source: "/:path*",
+        has: [{ type: "host", value: "colon-polyps.vercel.app" }],
+        destination: "https://colon-polyps.com/:path*",
         permanent: true,
       },
+      ...merged.map(([source, destination]) => ({ source, destination, permanent: true })),
     ];
   },
 };

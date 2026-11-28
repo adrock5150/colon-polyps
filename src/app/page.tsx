@@ -98,9 +98,9 @@ export default function Home() {
             description="What guidelines say probiotics can and cannot do, and how well-known products differ."
           />
           <FeaturedCard
-            href="/colon-cleansing/at-home-colon-cleanse-kit-safety"
-            title="At-Home Colon Cleanse Kit Safety"
-            description="What cleanse kits claim, what the research says, and safer alternatives."
+            href="/colon-cleansing/do-colon-cleanses-work"
+            title="Do Colon Cleanses Work?"
+            description="What cleanse kits and detox teas actually do, what the research says, and safer alternatives."
           />
           <FeaturedCard
             href="/colon-cleansing/colon-hydrotherapy-risks"
