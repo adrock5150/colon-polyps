@@ -59,12 +59,13 @@ licenses require it.
 ## understanding-colonoscopy-results.webp
 
 - **Used on:** `/screening-diagnostics/understanding-colonoscopy-results`
-- **Source page:** [File:Doctor consults with patient (8).jpg](https://commons.wikimedia.org/wiki/File:Doctor_consults_with_patient_(8).jpg) on Wikimedia Commons
+- **Source page:** [File:Doctor consults with patient (7).jpg](https://commons.wikimedia.org/wiki/File:Doctor_consults_with_patient_(7).jpg) on Wikimedia Commons (National Cancer Institute image 2528)
 - **Author:** Bill Branson, National Cancer Institute
 - **Credit shown on the page:** Bill Branson, National Cancer Institute
 - **License:** Public domain, https://creativecommons.org/publicdomain/mark/1.0/
-- **Downloaded:** https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Doctor_consults_with_patient_%288%29.jpg/1920px-Doctor_consults_with_patient_%288%29.jpg
-- **Changes:** Wikimedia Commons' 1920 px wide copy of the 2700 x 1800 original, cropped to 2:1 around the centre, resized to 1600 x 800 and converted to WebP (137 KB). Nothing else was changed.
+- **Downloaded:** https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Doctor_consults_with_patient_%287%29.jpg/1920px-Doctor_consults_with_patient_%287%29.jpg
+- **Changes:** Wikimedia Commons' 1920 px wide copy of the 2700 x 1800 original, cropped to 2:1 a little above the centre to keep both faces, resized to 1600 x 800 and converted to WebP (207 KB). Nothing else was changed.
+- **Replaced:** Until 27 November 2026 this file was made from [File:Doctor consults with patient (8).jpg](https://commons.wikimedia.org/wiki/File:Doctor_consults_with_patient_(8).jpg), which shows X-ray films on a light box; a colonoscopy uses no X-rays.
 
 ## when-to-start-screening.webp
 
