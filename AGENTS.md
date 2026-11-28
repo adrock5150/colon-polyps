@@ -132,6 +132,16 @@ not optimized again on request. Each hub's `ATTRIBUTION.md` has one entry
 per file: its source page, author, license, the URL it was downloaded from
 and what was changed.
 
+Next to each image are smaller copies, `<slug>-800.webp` and
+`<slug>-1200.webp`, which phones and narrow screens load through the
+`<img>` tag's `srcset` instead of the full file.
+`node scripts/hero-phone-images.mjs` makes them and records them, with a
+hash of the image they came from, in `src/lib/hero-image-variants.json`.
+Run it after adding or replacing an image; a second run changes nothing.
+It deletes nothing: when an image is removed, it lists the copies no
+longer used, for you to delete. The copies are not separate images and
+need no `ATTRIBUTION.md` entry.
+
 To give an article an image:
 
 1. Use only Wikimedia Commons (public domain, CC0, CC BY, CC BY-SA) or a
@@ -148,10 +158,13 @@ To give an article an image:
    - `imageLicense`: one of the keys of `IMAGE_LICENSES` in
      `src/lib/content.ts`
 4. Add an entry to the hub's `ATTRIBUTION.md`.
+5. Run `node scripts/hero-phone-images.mjs` to make its phone-sized
+   copies.
 
 The page shows the credit, the license and "Resized and reframed from the
 original" under the image; CC BY and CC BY-SA require all three. The build
-fails if a field is missing, the file is not there, or the license is not
-listed. The share image always comes from `opengraph-image.tsx`, not the
+fails if a field is missing, the file is not there, the license is not
+listed, or the phone-sized copies are missing or were made from an earlier
+version of the image. The share image always comes from `opengraph-image.tsx`, not the
 photo. The JSON-LD lists the photo with its credit and license.
 

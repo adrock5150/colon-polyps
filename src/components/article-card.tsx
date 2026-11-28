@@ -11,10 +11,14 @@ export function ArticleCard({ article }: { article: Article }) {
     >
       {article.frontmatter.heroImage ? (
         // Decorative here: the title beside it says what the card is. The
-        // file is a ready-made 2:1 WebP, so it needs no image optimization.
+        // file is a ready-made 2:1 WebP with 800 and 1200px copies, so it
+        // needs no image optimization. `sizes` follows the home page grid:
+        // one column, two from `sm`, three from `lg`.
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={article.frontmatter.heroImage}
+          srcSet={article.heroImageSrcSet}
+          sizes="(min-width: 1152px) 352px, (min-width: 1024px) calc(33vw - 32px), (min-width: 640px) calc(50vw - 36px), calc(100vw - 32px)"
           alt=""
           width={HERO_IMAGE_WIDTH}
           height={HERO_IMAGE_HEIGHT}

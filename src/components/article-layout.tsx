@@ -75,11 +75,15 @@ export function ArticleLayout({ article, children }: { article: Article; childre
 
       {frontmatter.heroImage ? (
         <figure className="mt-8">
-          {/* Plain <img>: each file is already a resized 2:1 WebP, so it
-              needs no image optimization on request. */}
+          {/* Plain <img>: each file is already a resized 2:1 WebP with
+              800 and 1200px copies (see `heroImageSrcSet`), so it needs no
+              image optimization on request. `sizes` follows the article's
+              `max-w-6xl` and side padding. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={frontmatter.heroImage}
+            srcSet={article.heroImageSrcSet}
+            sizes="(min-width: 1152px) 1104px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
             alt={frontmatter.heroImageAlt ?? ""}
             width={HERO_IMAGE_WIDTH}
             height={HERO_IMAGE_HEIGHT}

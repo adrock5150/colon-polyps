@@ -1,7 +1,9 @@
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { HUBS, type Hub, type HubSlug } from "@/lib/hubs";
+import heroImageVariants from "@/lib/hero-image-variants.json";
 
 const CONTENT_ROOT = path.join(process.cwd(), "content");
 
@@ -44,6 +46,12 @@ export type Article = {
   frontmatter: ArticleFrontmatter;
   content: string;
   readingTimeMinutes: number;
+  /**
+   * The hero image and its smaller copies as an `<img srcset>` value, so
+   * phones load an 800 or 1200px file instead of the full one. Unset when
+   * there is no hero image.
+   */
+  heroImageSrcSet?: string;
 };
 
 /**
@@ -80,6 +88,52 @@ export const IMAGE_LICENSES: Record<string, string> = {
 /** Every hero image is cropped or fitted to 2:1 at up to this size. */
 export const HERO_IMAGE_WIDTH = 1600;
 export const HERO_IMAGE_HEIGHT = 800;
+
+/**
+ * Each hero image's smaller copies, made by `scripts/hero-phone-images.mjs`
+ * next to the image as `<name>-800.webp` and `<name>-1200.webp`: the image's
+ * own width, the widths of its copies, and a hash of the image they were made
+ * from.
+ */
+const HERO_IMAGE_VARIANTS: Record<string, { sha1: string; width: number; variants: number[] }> =
+  heroImageVariants;
+
+const heroVariantPath = (image: string, width: number) =>
+  image.replace(/\.webp$/, `-${width}.webp`);
+
+/** Hashes of hero image files, keyed by path and modification time. */
+const heroImageHashes = new Map<string, string>();
+
+/**
+ * Whether a hero image's smaller copies exist and were made from the file
+ * as it is now. Copies of a replaced image would show phones the old
+ * picture, so `validateArticle` fails the build instead.
+ */
+function heroCopiesAreCurrent(image: string): boolean {
+  const entry = HERO_IMAGE_VARIANTS[image];
+  if (!entry) return false;
+  const file = path.join(process.cwd(), "public", image);
+  const key = `${image}:${fs.statSync(file).mtimeMs}`;
+  let hash = heroImageHashes.get(key);
+  if (!hash) {
+    hash = createHash("sha1").update(fs.readFileSync(file)).digest("hex");
+    heroImageHashes.set(key, hash);
+  }
+  return (
+    hash === entry.sha1 &&
+    entry.variants.every((width) =>
+      fs.existsSync(path.join(process.cwd(), "public", heroVariantPath(image, width))),
+    )
+  );
+}
+
+/** The `srcset` for a hero image: its smaller copies and the image itself. */
+function heroImageSrcSet(image: string): string {
+  const { width, variants } = HERO_IMAGE_VARIANTS[image];
+  return [...variants.map((w) => `${heroVariantPath(image, w)} ${w}w`), `${image} ${width}w`].join(
+    ", ",
+  );
+}
 
 function withoutHero(frontmatter: ArticleFrontmatter): ArticleFrontmatter {
   const copy = { ...frontmatter };
@@ -153,6 +207,10 @@ function validateArticle(file: string, data: Record<string, unknown>, content: s
       fail('`heroImage` must be a path such as "/images/<hub>/<name>.webp".');
     } else if (!fs.existsSync(path.join(process.cwd(), "public", image))) {
       fail(`\`heroImage\` file not found: public${image}`);
+    } else if (!heroCopiesAreCurrent(image)) {
+      fail(
+        `the phone-sized copies of public${image} are missing or were made from an earlier version of it: run \`node scripts/hero-phone-images.mjs\`.`,
+      );
     }
     if (!isText(data.heroImageAlt)) fail("`heroImageAlt` is missing: describe the image.");
     if (!isText(data.imageAttribution)) fail("`imageAttribution` is missing: credit the author.");
@@ -192,6 +250,7 @@ export function getArticle(hub: HubSlug, slug: string): Article | null {
   const { data, content } = matter(raw);
   validateArticle(`content/${hub}/${slug}.mdx`, data, content);
   const frontmatter = data as ArticleFrontmatter;
+  const heroImage = SHOW_HERO_IMAGES ? frontmatter.heroImage : undefined;
 
   return {
     slug,
@@ -199,6 +258,7 @@ export function getArticle(hub: HubSlug, slug: string): Article | null {
     frontmatter: SHOW_HERO_IMAGES ? frontmatter : withoutHero(frontmatter),
     content,
     readingTimeMinutes: estimateReadingTime(content),
+    heroImageSrcSet: heroImage ? heroImageSrcSet(heroImage) : undefined,
   };
 }
 
