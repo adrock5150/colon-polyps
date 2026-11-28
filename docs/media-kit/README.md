@@ -2,7 +2,7 @@
 
 `ColonPolypsGuide-Media-Kit-2026-11.pdf` is the three-page media kit for
 affiliate networks and brands. Alkaline-PH.com has its own kit in
-`Alkaline-ph/docs/media-kit/`.
+`Alkaline-ph/site/docs/media-kit/`, in that site's repo.
 
 - **Network-generic.** It names no affiliate network and says nothing about
   any network relationship, so every network gets the same file.
