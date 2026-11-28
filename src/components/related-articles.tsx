@@ -20,7 +20,7 @@ export function RelatedArticles({ articles }: { articles: Article[] }) {
               <h3 className="font-heading text-base font-semibold uppercase leading-snug text-foreground">
                 {article.frontmatter.title}
               </h3>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-2 flex-1 text-base leading-relaxed text-muted-foreground">
                 {article.frontmatter.dek}
               </p>
               <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">

@@ -70,8 +70,10 @@ Tailwind's `@theme inline` mapping.
   characters a line). The readers are mostly 45 and over; do not drop body
   copy back to 16px or let it run the full column. Tables and the
   comparison table keep the full column width. Secondary text (sources,
-  callouts, table cells) is 16px; 14px is for footer links, labels and the
-  table of contents only.
+  callouts, table cells, card summaries) is 16px; 14px is for the footer,
+  labels and the table of contents only. Headings wrap balanced
+  (`text-wrap: balance` in `globals.css`), so none leaves a single word on
+  its last line.
 
 ## Signature motifs
 
@@ -100,6 +102,16 @@ Tailwind's `@theme inline` mapping.
   A to Z. Rows carry no numbers (the order is not a ranking) and no cards.
   `ArticleCard` grids are for the home page, where a few picks are shown,
   not for listing a whole hub.
+- **`EvidenceBoard`** is the sources band on the home page: a sentence
+  that holds the total, six key/value rows for the most-cited publishers
+  (name, then its count), one sentence for the rest, and the full A-to-Z
+  list in a closed `<details>`. Keep the full list closed: open, it is
+  about a hundred links and stood between a phone reader and every
+  article on the page.
+- **Page axis:** every page type (home, hub, article, legal, 404) and the
+  header, footer and cookie banner use the same container (`mx-auto
+  max-w-6xl px-4 sm:px-6`), so text starts on one left edge site-wide.
+  Rules that divide sections run the full width of the window.
 - **Share images** (`src/lib/share-image.tsx`, drawn by the
   `opengraph-image.tsx` file beside each route): the page title on
   grid-ruled chart paper, with the hub's chart badge, hub name and site

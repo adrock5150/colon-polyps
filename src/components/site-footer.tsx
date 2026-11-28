@@ -9,8 +9,10 @@ export function SiteFooter() {
   return (
     <footer className="mt-16 border-t-2 border-primary bg-secondary/40">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-4">
-          <div className="sm:col-span-2 md:col-span-1">
+        {/* Four columns need the full desktop width. On a tablet the brand
+            line takes a row of its own above three columns of links. */}
+        <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          <div className="sm:col-span-2 md:col-span-3 lg:col-span-1">
             <span className="font-heading text-lg font-bold uppercase text-primary">
               Colon Polyps Guide
             </span>
@@ -21,7 +23,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-wide text-foreground">Topics</h3>
+            <h3 className="font-heading text-sm font-semibold uppercase tracking-wide text-foreground">Topics</h3>
             <ul className="mt-1">
               {HUBS.map((hub) => (
                 <li key={hub.slug}>
@@ -38,7 +40,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-wide text-foreground">About &amp; Policies</h3>
+            <h3 className="font-heading text-sm font-semibold uppercase tracking-wide text-foreground">About &amp; Policies</h3>
             <ul className="mt-1">
               <li>
                 <Link href="/about" className="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-primary">
@@ -69,7 +71,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-wide text-foreground">Privacy</h3>
+            <h3 className="font-heading text-sm font-semibold uppercase tracking-wide text-foreground">Privacy</h3>
             <ul className="mt-1">
               <li>
                 <CookiePreferencesLink />
@@ -78,16 +80,16 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-border pt-6 text-xs leading-relaxed text-muted-foreground">
-          <p>
+        <div className="mt-10 border-t border-border pt-6 text-sm leading-relaxed text-muted-foreground">
+          <p className="max-w-3xl">
             This site does not provide medical advice. Content is for general
             informational purposes only and is not a substitute for
-            professional diagnosis or treatment &mdash; see our{" "}
+            professional diagnosis or treatment. See our{" "}
             <Link href="/medical-disclaimer" className="underline underline-offset-2 hover:text-foreground">
               Medical Disclaimer
             </Link>
             . As an Amazon Associate, and through other affiliate programs, we
-            earn from qualifying purchases &mdash; see our{" "}
+            earn from qualifying purchases. See our{" "}
             <Link href="/affiliate-disclosure" className="underline underline-offset-2 hover:text-foreground">
               Affiliate Disclosure
             </Link>

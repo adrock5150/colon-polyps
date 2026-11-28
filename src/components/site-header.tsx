@@ -13,16 +13,18 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        {/* Six labelled links need about 1,100px. Below `xl` the menu button
-            takes over (see MobileNav), so the row never wraps or overflows. */}
-        <nav aria-label="Primary" className="hidden items-center gap-5 xl:flex">
+        {/* The wordmark and six labelled links have to fit the 1,104px content
+            width. They only do with these gaps and the small badge; anything
+            looser pushes the last link past the right edge of the page.
+            Below `xl` the menu button takes over (see MobileNav). */}
+        <nav aria-label="Primary" className="hidden items-center gap-3.5 xl:flex">
           {HUBS.map((hub) => (
             <Link
               key={hub.slug}
               href={`/${hub.slug}`}
               className="flex items-center gap-1.5 whitespace-nowrap text-sm font-medium text-foreground/80 transition-colors hover:text-primary"
             >
-              <ChartBadge n={hub.chartNumber} variant="outline" />
+              <ChartBadge n={hub.chartNumber} variant="outline" className="size-5 text-[10px]" />
               {hub.navLabel}
             </Link>
           ))}

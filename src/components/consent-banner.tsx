@@ -13,9 +13,11 @@ export function ConsentBanner() {
     <div
       role="dialog"
       aria-label="Cookie and analytics consent"
-      className="fixed inset-x-0 bottom-0 z-50 border-t-2 border-primary bg-card/98 px-4 py-5 shadow-[0_-4px_24px_rgba(0,0,0,0.08)] backdrop-blur supports-[backdrop-filter]:bg-card/90 sm:px-6"
+      className="fixed inset-x-0 bottom-0 z-50 border-t-2 border-primary bg-card/98 py-5 shadow-[0_-4px_24px_rgba(0,0,0,0.08)] backdrop-blur supports-[backdrop-filter]:bg-card/90"
     >
-      <div className="mx-auto flex max-w-5xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      {/* The page's own container, so the text and buttons sit on the same
+          left and right edges as the content behind the banner. */}
+      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <p className="text-sm leading-relaxed text-muted-foreground">
           We use cookies for basic analytics and to support the ads and affiliate
           links that keep this site free. You can decline and still read

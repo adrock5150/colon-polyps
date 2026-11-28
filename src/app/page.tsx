@@ -35,7 +35,7 @@ function FeaturedCard({
       <h3 className="font-heading text-base font-semibold uppercase leading-snug text-foreground">
         {title}
       </h3>
-      <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{description}</p>
+      <p className="mt-2 flex-1 text-base leading-relaxed text-muted-foreground">{description}</p>
       <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">
         Read
         <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
@@ -57,20 +57,23 @@ export default function Home() {
             Straight answers about colon polyps and colon cleansing
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            No scare tactics, no miracle cures &mdash; just plain-language
+            No scare tactics, no miracle cures. Just plain-language
             explanations of what the research actually shows, with sources
             you can check yourself.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          {/* Phones get one full-width row per hub. From `sm` up they are
+              chips, held to a width where the six wrap as two even rows
+              instead of five and a stray. */}
+          <div className="mt-8 grid max-w-3xl gap-3 sm:flex sm:flex-wrap">
             {HUBS.map((hub) => (
               <Link
                 key={hub.slug}
                 href={`/${hub.slug}`}
-                className="inline-flex min-h-11 items-center gap-2.5 border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
+                className="flex min-h-11 items-center gap-2.5 border border-border bg-card px-4 py-2 text-base font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
               >
                 <ChartBadge n={hub.chartNumber} />
                 {hub.navLabel}
-                <ArrowRight className="size-3.5" />
+                <ArrowRight className="ml-auto size-4 sm:ml-0" />
               </Link>
             ))}
           </div>
@@ -120,32 +123,38 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 border-t border-border">
-        <div className="flex items-center justify-between">
-          <h2 className="font-heading text-2xl font-bold uppercase text-foreground">Recently updated</h2>
-        </div>
-        {recentArticles.length === 0 ? (
-          <p className="mt-6 text-muted-foreground">
-            Articles are being added. Check back soon, or browse the topic
-            hubs above.
-          </p>
-        ) : (
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {recentArticles.map((article) => (
-              <ArticleCard key={`${article.hub}-${article.slug}`} article={article} />
-            ))}
+      {/* The rule sits on the section, not the padded container, so it runs
+          the full width like every other divider on the page. */}
+      <section className="border-t border-border">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+          <div className="flex items-center justify-between">
+            <h2 className="font-heading text-2xl font-bold uppercase text-foreground">Recently updated</h2>
           </div>
-        )}
+          {recentArticles.length === 0 ? (
+            <p className="mt-6 text-muted-foreground">
+              Articles are being added. Check back soon, or browse the topic
+              hubs above.
+            </p>
+          ) : (
+            <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {recentArticles.map((article) => (
+                <ArticleCard key={`${article.hub}-${article.slug}`} article={article} />
+              ))}
+            </div>
+          )}
+        </div>
       </section>
 
-      <section className="border-t border-border bg-secondary/30">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-12 sm:flex-row sm:items-start sm:px-6">
+      {/* No tint here: the footer below is tinted and keeps a margin above
+          it, which left a stripe of page colour between two tinted bands. */}
+      <section className="border-t border-border">
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 pt-12 sm:flex-row sm:items-start sm:px-6">
           <BookOpenCheck className="mt-1 size-6 shrink-0 text-primary" aria-hidden />
           <div>
             <h2 className="font-heading text-lg font-bold uppercase text-foreground">
               What this site is, and isn&apos;t
             </h2>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted-foreground">
               This site is not a medical provider and doesn&apos;t offer
               individual medical advice; see the{" "}
               <Link href="/medical-disclaimer" className="underline underline-offset-2 hover:text-primary">

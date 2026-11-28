@@ -73,8 +73,9 @@ export function MobileNav() {
             ))}
           </nav>
         </div>
-        <Button ref={closeButton} variant="ghost" size="icon-sm" className="absolute top-3 right-3" onClick={close}>
-          <XIcon />
+        {/* 44px, in the same spot as the menu button that opened the panel. */}
+        <Button ref={closeButton} variant="ghost" size="icon" className="absolute top-4 right-4 size-11" onClick={close}>
+          <XIcon className="size-6" />
           <span className="sr-only">Close</span>
         </Button>
       </dialog>

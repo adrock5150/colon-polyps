@@ -43,7 +43,7 @@ export default function NotFound() {
                   <ChartBadge n={hub.chartNumber} />
                   {hub.title}
                 </span>
-                <span className="mt-2 text-sm leading-relaxed text-muted-foreground">{hub.dek}</span>
+                <span className="mt-2 text-base leading-relaxed text-muted-foreground">{hub.dek}</span>
               </Link>
             </li>
           ))}
