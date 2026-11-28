@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Colon Polyps Guide: Media kit, November 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Oswald:wght@500;600;700&display=block" rel="stylesheet">
+<style>
+@page { size: letter; margin: 0; }
+:root {
+  --paper: #EFEDE7; --ink: #1B2A2E; --blue: #1F4E5F; --band: #E4E1D6;
+  --card: #F6F4EE; --rule: #C7C2B2; --mute: #4A5A5E;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--paper); color: var(--ink); }
+body { font: 400 10.5pt/1.55 'Archivo', sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { position: relative; width: 8.5in; height: 11in; padding: 0.62in 0.7in 0.9in; overflow: hidden; break-after: page; background: var(--paper); }
+.page:last-child { break-after: auto; }
+.grid { background-color: var(--paper);
+  background-image: linear-gradient(rgba(31,78,95,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(31,78,95,.09) 1px, transparent 1px);
+  background-size: 0.25in 0.25in; }
+h1, h2, h3, .wm { font-family: 'Oswald', sans-serif; text-transform: uppercase; line-height: 1.05; letter-spacing: .005em; text-wrap: balance; }
+.wm { font-weight: 700; color: var(--blue); font-size: 15pt; }
+h1 { font-weight: 700; font-size: 44pt; }
+h2 { font-weight: 700; font-size: 22pt; margin-bottom: .14in; }
+h3 { font-weight: 600; font-size: 12.5pt; margin-bottom: .04in; }
+p + p { margin-top: .09in; }
+a { color: var(--blue); text-decoration: none; }
+.mono { font-family: 'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums; }
+.lead { font-size: 13pt; line-height: 1.5; max-width: 5.6in; color: #2E3D41; }
+.mute { color: var(--mute); }
+/* running head and foot */
+.rh { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--blue); padding-bottom: .1in; margin-bottom: .32in; }
+.rh .mono { font-size: 8.5pt; color: var(--mute); }
+.rf { position: absolute; left: .7in; right: .7in; bottom: .42in; display: flex; justify-content: space-between; border-top: 1px solid var(--rule); padding-top: .08in; font: 400 8pt 'IBM Plex Mono', monospace; color: var(--mute); }
+/* frames */
+.shot { border: 1px solid var(--rule); background: #fff; overflow: hidden; }
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.cap { font-size: 8.5pt; color: var(--mute); margin-top: .06in; }
+/* legend rows */
+.kv { border-top: 1px solid var(--rule); }
+.kv > div { display: grid; grid-template-columns: 1.5in 1fr; gap: .2in; padding: .085in 0; border-bottom: 1px solid var(--rule); }
+.kv dt { font: 500 9pt/1.5 'IBM Plex Mono', monospace; color: var(--blue); text-transform: uppercase; letter-spacing: .02em; padding-top: .01in; }
+.kv dd { font-size: 10.5pt; }
+/* badges */
+.badge { flex: none; display: inline-grid; place-items: center; width: .3in; height: .3in; border-radius: 50%; background: var(--blue); color: #fff; font: 500 10pt 'IBM Plex Mono', monospace; }
+.hubs { border-top: 1px solid var(--rule); }
+.hub { display: flex; gap: .16in; padding: .1in 0; border-bottom: 1px solid var(--rule); }
+.hub h3 { display: flex; justify-content: space-between; gap: .2in; }
+.hub h3 .mono { font-size: 9pt; font-weight: 400; text-transform: none; color: var(--mute); }
+.hub > div { flex: 1; }
+.hub p { font-size: 9.8pt; line-height: 1.45; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: .32in; }
+.pubs { border-top: 1px solid var(--rule); }
+.pubs div { display: flex; justify-content: space-between; padding: .055in 0; border-bottom: 1px solid var(--rule); font-size: 9.8pt; }
+.pubs .mono { color: var(--blue); }
+ul.rules { list-style: none; border-top: 1px solid var(--rule); }
+ul.rules li { padding: .075in 0 .075in .2in; border-bottom: 1px solid var(--rule); position: relative; font-size: 10pt; line-height: 1.45; }
+ul.rules li::before { content: ""; position: absolute; left: 0; top: .15in; width: .07in; height: .07in; background: var(--blue); }
+.band { background: var(--band); border: 1px solid var(--rule); padding: .18in .22in; }
+.contact { display: flex; justify-content: space-between; align-items: baseline; }
+.contact .mono { font-size: 12pt; color: var(--blue); }
+</style>
+</head>
+<body>
+
+<!-- 1. Cover -->
+<section class="page grid" id="cover">
+  <div class="rh"><span class="wm">Colon Polyps Guide</span><span class="mono">colon-polyps.com</span></div>
+  <h1>Media kit</h1>
+  <p class="mono mute" style="font-size:10pt;margin:.08in 0 .26in">November 2026</p>
+  <p class="lead">Colon Polyps Guide is a plain-language reference on colon polyps, colorectal cancer, screening, colon cleansing and diet, written for US adults at screening age. Every medical claim on the site traces back to a named, checkable source.</p>
+
+  <div class="shot" style="height:3.3in;margin:.3in 0 .06in"><img src="img/home.png" alt="The Colon Polyps Guide home page: its title, a one-line promise and links to the six hubs"></div>
+  <p class="cap">The home page, November 2026.</p>
+
+  <dl class="kv" style="margin-top:.24in">
+    <div><dt>Launched</dt><dd>November 2026</dd></div>
+    <div><dt>Content</dt><dd><span class="mono">47</span> articles in six hubs, each with its sources listed at the end</dd></div>
+    <div><dt>Sources</dt><dd><span class="mono">97</span> named sources, led by the American Cancer Society, the National Cancer Institute and Mayo Clinic</dd></div>
+    <div><dt>Readers</dt><dd>US adults 45 and over: the age screening starts, when questions about polyps and test results begin</dd></div>
+    <div><dt>Contact</dt><dd><span class="mono">contact@colon-polyps.com</span></dd></div>
+  </dl>
+  <div class="rf"><span>Colon Polyps Guide · Media kit</span><span>1 / 3</span></div>
+</section>
+
+<!-- 2. The site -->
+<section class="page" id="site">
+  <div class="rh"><span class="wm">Colon Polyps Guide</span><span class="mono">What the site covers</span></div>
+  <h2>Six hubs, one reader</h2>
+  <p style="max-width:6.2in;margin-bottom:.18in">The site is a numbered series of charts, like the reference charts in an exam room. Each hub is one chart, and its articles explain the terms a doctor uses, the tests on offer and what the published research says.</p>
+
+  <div class="hubs">
+    <div class="hub"><span class="badge">1</span><div><h3>Colon Polyps <span class="mono">9 articles</span></h3><p>What a polyp is, how the main types differ, how to read a pathology report and what follow-up usually involves.</p></div></div>
+    <div class="hub"><span class="badge">2</span><div><h3>Colon Cancer <span class="mono">8 articles</span></h3><p>How colorectal cancer starts and spreads, staging, the main treatments, inherited conditions such as Lynch syndrome, and follow-up.</p></div></div>
+    <div class="hub"><span class="badge">3</span><div><h3>Screening &amp; Diagnostics <span class="mono">7 articles</span></h3><p>When screening starts, how colonoscopy, stool tests and sigmoidoscopy compare, colonoscopy prep, and reading results.</p></div></div>
+    <div class="hub"><span class="badge">4</span><div><h3>Colon Cleansing <span class="mono">4 articles</span></h3><p>What cleanses claim, what research says about them, where the risks are, and how a cleanse differs from prescribed bowel prep.</p></div></div>
+    <div class="hub"><span class="badge">5</span><div><h3>Diet &amp; Prevention <span class="mono">12 articles</span></h3><p>Food, drink, weight, exercise, supplements and aspirin, and what research links them to in polyp and colorectal cancer risk.</p></div></div>
+    <div class="hub"><span class="badge">6</span><div><h3>Product Reviews <span class="mono">7 articles</span></h3><p>Fiber and psyllium supplements, stool softeners and laxatives, probiotics, calcium, vitamin D and toilet stools, compared from their labels.</p></div></div>
+  </div>
+
+  <div class="two" style="margin-top:.3in">
+    <div>
+      <h3 style="margin-bottom:.08in">How it is written</h3>
+      <p style="font-size:9.8pt">Every article shows the date it was last updated and ends with its sources. Claims come from public-health bodies, cancer centers and peer-reviewed research, not from other blogs. Medical caveats sit inside the text where they apply.</p>
+    </div>
+    <div>
+      <h3 style="margin-bottom:.08in">Most-cited publishers</h3>
+      <div class="pubs">
+        <div><span>American Cancer Society</span><span class="mono">20</span></div>
+        <div><span>National Cancer Institute</span><span class="mono">12</span></div>
+        <div><span>Mayo Clinic</span><span class="mono">11</span></div>
+        <div><span>NIDDK (NIH)</span><span class="mono">8</span></div>
+        <div><span>CDC</span><span class="mono">5</span></div>
+        <div><span>Harvard T.H. Chan School of Public Health</span><span class="mono">4</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rf"><span>Colon Polyps Guide · Media kit</span><span>2 / 3</span></div>
+</section>
+
+<!-- 3. Working with brands -->
+<section class="page" id="brands">
+  <div class="rh"><span class="wm">Colon Polyps Guide</span><span class="mono">Working with brands</span></div>
+  <h2>Where products appear</h2>
+  <p style="max-width:6.2in;margin-bottom:.18in">Products appear in comparison tables on the product pages, and in one section on at-home stool tests placed after the screening guidance. A table gives each product's name, what it is and how it differs, taken from its label, and one link to where it is sold.</p>
+
+  <div class="shot" style="height:2.31in;background:var(--paper)"><img src="img/table.png" alt="A comparison table with three fiber supplements, each with key details from its label and a link to the retailer" style="object-position:bottom"></div>
+  <p class="cap">A comparison table on the fiber supplements page. The commission disclosure sits in a sentence directly above it.</p>
+
+  <h3 style="margin:.2in 0 .08in">How products are presented</h3>
+  <ul class="rules">
+    <li>Compared from labels and published research. Pages never call a product "best", never say it was tested and never rank products.</li>
+    <li>No prices on the page, so nothing goes out of date.</li>
+    <li>A commission disclosure directly above every set of links, and a full affiliate disclosure page.</li>
+    <li>No product is described with a health claim the cited sources do not support.</li>
+    <li>Symptom and colon-cleanse articles carry no product links, and the site shows no display ads at present.</li>
+  </ul>
+
+  <div class="two" style="margin-top:.2in">
+    <div>
+      <h3 style="margin-bottom:.08in">A good fit</h3>
+      <p style="font-size:9.8pt">Fiber and psyllium supplements, stool softeners and osmotic laxatives, probiotics, calcium and vitamin D, toilet stools, and at-home screening and lab tests for adults 45 and over.</p>
+    </div>
+    <div>
+      <h3 style="margin-bottom:.08in">Traffic</h3>
+      <p style="font-size:9.8pt">The site launched in November 2026, so this kit gives no traffic figures yet. Its sitemap is submitted to Google and Bing, and new pages are sent to Bing as they are published.</p>
+    </div>
+  </div>
+
+  <div class="band contact" style="margin-top:.22in">
+    <div><h3 style="margin:0">Get in touch</h3><p style="font-size:9.8pt;margin-top:.03in">Partnership questions, corrections and product information.</p></div>
+    <span class="mono">contact@colon-polyps.com</span>
+  </div>
+  <div class="rf"><span>Colon Polyps Guide · Media kit</span><span>3 / 3</span></div>
+</section>
+
+</body>
+</html>
