@@ -96,6 +96,21 @@ Product pages compare products from their labels; nothing is tested. Do
 not write "best", "we tested", or "we recommend" on them, and do not make
 a health claim the cited sources do not support.
 
+## Search engines (IndexNow)
+
+After every push to `master`, `.github/workflows/indexnow.yml` waits for
+the Vercel production deploy, then runs `scripts/indexnow.mjs`. The script
+works out which pages the push added, changed or removed (an article, its
+hub and the home page; legal pages; hubs when `src/lib/hubs.ts` changes),
+and submits them to IndexNow, which passes them to Bing and the other
+IndexNow engines. Component and style changes submit nothing.
+
+The key is `public/<key>.txt`, whose content is its own name; keep exactly
+one such file. Preview the URLs with
+`node scripts/indexnow.mjs --from <commit> --to <commit> --dry-run`. To
+submit by hand, run the workflow from the repo's Actions tab, or
+`node scripts/indexnow.mjs --all` for the whole live sitemap.
+
 ## Legal pages
 
 `src/app/(legal)/*` contain real boilerplate (Privacy Policy, Terms of Use,

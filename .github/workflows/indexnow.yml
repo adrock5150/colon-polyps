@@ -1,0 +1,85 @@
+name: IndexNow
+
+# After each push to master, waits for Vercel to finish the production deploy,
+# then tells the IndexNow search engines (Bing, Yandex, Seznam, Naver, Yep)
+# which pages the push added, changed or removed. See scripts/indexnow.mjs.
+#
+# It can also be started by hand from the Actions tab ("Run workflow"): leave
+# the box empty to submit every URL in the live sitemap, or list URLs.
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "Page URLs to submit, separated by spaces. Leave empty to submit every URL in the live sitemap."
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  statuses: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Wait for the Vercel production deploy
+        id: deploy
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in $(seq 1 60); do
+            state=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/statuses" \
+              --jq '[.[] | select(.context == "Vercel")][0].state // "none"')
+            case "$state" in
+              success)
+                echo "The Vercel deploy is ready."
+                # Give the domain a moment to switch to the new deploy.
+                sleep 30
+                echo "ready=true" >> "$GITHUB_OUTPUT"
+                exit 0
+                ;;
+              failure|error)
+                echo "The Vercel deploy failed, so nothing new is live and nothing is submitted."
+                echo "ready=false" >> "$GITHUB_OUTPUT"
+                exit 0
+                ;;
+            esac
+            sleep 20
+          done
+          echo "::error::Vercel had not finished deploying $GITHUB_SHA after 20 minutes."
+          exit 1
+
+      - name: Submit the changed pages
+        if: github.event_name == 'push' && steps.deploy.outputs.ready == 'true'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: node scripts/indexnow.mjs --from "$BEFORE" --to "$GITHUB_SHA"
+
+      - name: Submit by hand
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          URLS: ${{ inputs.urls }}
+        run: |
+          set -f
+          if [ -z "$URLS" ]; then
+            node scripts/indexnow.mjs --all
+          else
+            node scripts/indexnow.mjs $URLS
+          fi
