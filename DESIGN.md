@@ -102,6 +102,15 @@ Tailwind's `@theme inline` mapping.
   A to Z. Rows carry no numbers (the order is not a ranking) and no cards.
   `ArticleCard` grids are for the home page, where a few picks are shown,
   not for listing a whole hub.
+- **`ComparisonTable`** is a ruled key/value table: product, key
+  details, and one `AffiliateButton` per row, with the money disclosure
+  in a sentence directly above it. A row links either to Amazon
+  ("View on Amazon") or to a partner store ("View on Everlywell"); the
+  button is the same `cta` red either way, so every paid link looks
+  alike wherever it points. On a phone the rows stack. No price column
+  and no ranking numbers. It may appear in an informational article (the
+  FIT kits in `fit-test-vs-colonoscopy`) only as its own section after
+  the guidance, never inside a symptoms or treatment passage.
 - **`EvidenceBoard`** is the sources band on the home page: a sentence
   that holds the total, six key/value rows for the most-cited publishers
   (name, then its count), one sentence for the rest, and the full A-to-Z

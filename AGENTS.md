@@ -56,14 +56,27 @@ can do).
 3. Write the body as MDX. Available custom components (see
    `src/components/article-mdx-components.tsx`):
    - `<DisclaimerCallout>…</DisclaimerCallout>` for inline medical caveats
-   - `<ComparisonTable rows={[{ name, details, asin }]} />` for Product
-     Reviews comparisons. `details` says what the product is and how it
+   - `<ComparisonTable rows={[{ name, details, asin }]} />` for product
+     comparisons. `details` says what the product is and how it
      differs (form, dose, what it suits), from its label; it is not a
-     ranking. It prints the affiliate disclosure above the links itself. No prices: the Amazon Associates agreement does not
-     allow hard-coded ones. Every `asin` must be a real 10-character ASIN
+     ranking. It prints the affiliate disclosure above the links itself,
+     naming Amazon only when a row links there. No prices: the Amazon
+     Associates agreement does not allow hard-coded ones, and any price
+     goes stale. Every `asin` must be a real 10-character ASIN
      that you have opened on Amazon and matched to `name`; anything else
      fails the build (`src/lib/affiliate.ts`).
-   - `<AffiliateButton asin="..." label="..." />` for a single affiliate CTA
+     A row sold outside Amazon takes `offer` instead of `asin`: the key of
+     a tracking link in `PARTNER_OFFERS` in `src/lib/affiliate.ts` (its
+     button reads "View on <merchant>"). To add one, create the link in
+     the network's dashboard for the colon-polyps.com media property,
+     follow it once to check it lands on the right product page, and add
+     an entry with the merchant, link, link domain and landing page. An
+     unknown key, or a link that is not https on its own domain, fails
+     the build. Used now for the two FIT kits (impact.com) in
+     `fit-test-vs-colonoscopy`. Keep affiliate links off symptom and
+     cleanse articles.
+   - `<AffiliateButton asin="..." label="..." />` (or `offer="..."`) for a
+     single affiliate CTA
    - `<AdSlot zoneId="unique-id" />` for a Sovrn placement
 4. The page route, TOC, sources list, related articles, share image, and
    JSON-LD are generated automatically from the file — no route file to

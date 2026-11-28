@@ -10,7 +10,7 @@ export const metadata = standalonePageMetadata({
 
 export default function AffiliateDisclosurePage() {
   return (
-    <LegalPage title="Affiliate Disclosure" updatedAt="August 1, 2026">
+    <LegalPage title="Affiliate Disclosure" updatedAt="November 28, 2026">
       <p>
         In accordance with the Federal Trade Commission&apos;s guidelines on
         endorsements and testimonials, Colon Polyps Guide discloses the
@@ -30,12 +30,19 @@ export default function AffiliateDisclosurePage() {
 
       <h2>Other affiliate programs</h2>
       <p>
-        We may also participate in other affiliate or referral programs.
-        When we link to a product or service through such a program, we may
-        earn a commission if you make a purchase, again at no additional
-        cost to you. Affiliate links are labelled &ldquo;View on
-        Amazon&rdquo;, and a note saying we may earn a commission appears
-        directly above them.
+        We also take part in affiliate programs run through the networks
+        impact.com and CJ (Commission Junction). When we link to a store
+        through one of these programs, we earn a commission if you buy
+        something after following the link, again at no additional cost to
+        you. The network records that you arrived from this Site; see our{" "}
+        <Link href="/privacy-policy">Privacy Policy</Link>.
+      </p>
+
+      <h2>How affiliate links are marked</h2>
+      <p>
+        Affiliate links are red buttons that name the store they go to, such
+        as &ldquo;View on Amazon&rdquo; or &ldquo;View on Everlywell&rdquo;. A
+        note saying we earn a commission appears directly above them.
       </p>
 
       <h2>Advertising</h2>
