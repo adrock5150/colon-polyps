@@ -19,9 +19,20 @@ export type ArticleFrontmatter = {
    */
   seoTitle?: string;
   dek: string;
+  /**
+   * The photo or diagram at the top of the article, as a path under
+   * `public/` ("/images/colon-polyps/what-is-a-colon-polyp.webp"). Every
+   * file is a 2:1 WebP. When it is set, the four fields after it are
+   * required too: see `validateArticle`.
+   */
   heroImage?: string;
   heroImageAlt?: string;
+  /** Who made the image, as its source page credits them. */
   imageAttribution?: string;
+  /** The image's own page at its source, such as its Wikimedia Commons file page. */
+  imageSourceUrl?: string;
+  /** One of the keys of `IMAGE_LICENSES`, read from the source page. */
+  imageLicense?: string;
   sources?: ArticleSource[];
   updatedAt: string;
   draft?: boolean;
@@ -36,24 +47,47 @@ export type Article = {
 };
 
 /**
- * Hero photos are switched off for launch. Only 11 photos cover 54 articles,
- * so most pages were showing a picture that does not match the topic (a
- * beans photo on the aspirin article, a diagram labelled in Punjabi, a
- * surgical specimen on every cancer page), and several are upscaled.
+ * Hero images were switched off at launch, when 11 photos covered 54
+ * articles and most did not match their page. Each article now has its own
+ * image chosen for its topic (or, where nothing fitting was found, none),
+ * so they are back on.
  *
- * While this is false, articles load without `heroImage`, so the article
- * page, the cards, the Open Graph image, and the JSON-LD all fall back to
- * their no-image layout. The frontmatter and the files in `public/images/`
- * are untouched: set this to true to bring them back once each article has
- * a photo that fits it.
+ * Setting this to false hides every hero image again: articles then load
+ * without `heroImage`, and the article page, the cards and the JSON-LD fall
+ * back to their no-image layout. The frontmatter and the files in
+ * `public/images/` are left as they are.
  */
-export const SHOW_HERO_IMAGES = false;
+export const SHOW_HERO_IMAGES = true;
+
+/**
+ * The licenses an article image may carry, each with the page that states
+ * its terms. The CC BY and CC BY-SA licenses require the credit, a link to
+ * the license and a note of changes, which the caption under the image
+ * gives. Anything not listed here fails the build: check a new license
+ * before adding it.
+ */
+export const IMAGE_LICENSES: Record<string, string> = {
+  "Public domain": "https://creativecommons.org/publicdomain/mark/1.0/",
+  CC0: "https://creativecommons.org/publicdomain/zero/1.0/",
+  "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/",
+  "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/",
+  "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
+  "CC BY-SA 2.0": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
+};
+
+/** Every hero image is cropped or fitted to 2:1 at up to this size. */
+export const HERO_IMAGE_WIDTH = 1600;
+export const HERO_IMAGE_HEIGHT = 800;
 
 function withoutHero(frontmatter: ArticleFrontmatter): ArticleFrontmatter {
   const copy = { ...frontmatter };
   delete copy.heroImage;
   delete copy.heroImageAlt;
   delete copy.imageAttribution;
+  delete copy.imageSourceUrl;
+  delete copy.imageLicense;
   return copy;
 }
 
@@ -106,6 +140,27 @@ function validateArticle(file: string, data: Record<string, unknown>, content: s
       if (!isText(url) || !/^https:\/\/\S+$/.test(url)) {
         fail(`source "${String(label)}" needs an https:// url.`);
       }
+    }
+  }
+
+  const imageFields = ["heroImageAlt", "imageAttribution", "imageSourceUrl", "imageLicense"];
+  if (data.heroImage === undefined) {
+    const stray = imageFields.find((field) => data[field] !== undefined);
+    if (stray) fail(`\`${stray}\` is set but \`heroImage\` is not.`);
+  } else {
+    const image = data.heroImage;
+    if (!isText(image) || !/^\/images\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/.test(image)) {
+      fail('`heroImage` must be a path such as "/images/<hub>/<name>.webp".');
+    } else if (!fs.existsSync(path.join(process.cwd(), "public", image))) {
+      fail(`\`heroImage\` file not found: public${image}`);
+    }
+    if (!isText(data.heroImageAlt)) fail("`heroImageAlt` is missing: describe the image.");
+    if (!isText(data.imageAttribution)) fail("`imageAttribution` is missing: credit the author.");
+    if (!isText(data.imageSourceUrl) || !/^https:\/\/\S+$/.test(data.imageSourceUrl)) {
+      fail("`imageSourceUrl` needs the https:// address of the image's source page.");
+    }
+    if (!isText(data.imageLicense) || !(data.imageLicense in IMAGE_LICENSES)) {
+      fail(`\`imageLicense\` must be one of: ${Object.keys(IMAGE_LICENSES).join(", ")}.`);
     }
   }
 

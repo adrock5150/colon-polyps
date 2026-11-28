@@ -40,8 +40,8 @@ can do).
    - `seoTitle` (optional): a shorter title for the browser tab and search
      results, for a `title` over about 60 characters. The page heading
      still shows `title`.
-   - `heroImage`, `heroImageAlt`, `imageAttribution` (optional but expected
-     for anything using a real photo — always credit the source)
+   - `heroImage`, `heroImageAlt`, `imageAttribution`, `imageSourceUrl`,
+     `imageLicense` (optional, but all five together; see "Images" below)
    - `sources`: array of `{ label, url }` — every medical claim should trace
      back to a source here (NIH, CDC, ACS, Mayo Clinic, or similarly
      reputable, not other blogs)
@@ -121,14 +121,41 @@ before the site goes live with real traffic.
 
 ## Images
 
-Hero photos are currently switched off site-wide by `SHOW_HERO_IMAGES` in
-`src/lib/content.ts`, because 11 photos were being reused across 54
-articles and most did not match their page. The frontmatter and image
-files are still there. Give each article a photo that fits it before
-turning the flag back on.
+Each article has its own hero image, or deliberately none
+(`colonoscopy-prep-vs-cleanse` and `best-toilet-stools`, where nothing
+licensed fit). `SHOW_HERO_IMAGES` in `src/lib/content.ts` turns them all
+off at once if ever needed.
 
-Real, sourced images are in `public/images/<hub>/`, each with an
-`ATTRIBUTION.md` noting the exact public-domain/CC source. Any hub/article
-still using a placeholder image is noted in that folder — check there before
-assuming an image is safe to publish as-is.
+The files are `public/images/<hub>/<slug>.webp`: 2:1, at most 1600x800,
+never upscaled. They are plain `<img>` tags, not `next/image`, so they are
+not optimized again on request. Each hub's `ATTRIBUTION.md` has one entry
+per file: its source page, author, license, the URL it was downloaded from
+and what was changed.
+
+To give an article an image:
+
+1. Use only Wikimedia Commons (public domain, CC0, CC BY, CC BY-SA) or a
+   US-government public-domain source (NCI Visuals Online, CDC PHIL, NIH,
+   USDA). Read the license on the file's own page. No stock or unlicensed
+   photos. No image is better than one that does not fit.
+2. Crop or fit it to 2:1 (up to 1600x800) and save it as WebP, named after
+   the article's slug.
+3. Set all five fields in the frontmatter:
+   - `heroImage`: `"/images/<hub>/<slug>.webp"`
+   - `heroImageAlt`: what the image shows, specifically
+   - `imageAttribution`: the author as the source page credits them
+   - `imageSourceUrl`: the file's page at its source
+   - `imageLicense`: one of the keys of `IMAGE_LICENSES` in
+     `src/lib/content.ts`
+4. Add an entry to the hub's `ATTRIBUTION.md`.
+
+The page shows the credit, the license and "Resized and reframed from the
+original" under the image; CC BY and CC BY-SA require all three. The build
+fails if a field is missing, the file is not there, or the license is not
+listed. The share image always comes from `opengraph-image.tsx`, not the
+photo. The JSON-LD lists the photo with its credit and license.
+
+The old shared images (`colon-cancer-specimen.jpg`,
+`digestive-system-diagram.png`, `colonoscopy-polyp.jpg`,
+`high-fiber-foods.jpg`) are no longer used by any article.
 

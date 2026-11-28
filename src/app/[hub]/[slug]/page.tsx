@@ -56,7 +56,7 @@ export async function generateMetadata({
   if (!article) return {};
 
   const url = articleUrl(article);
-  const { title, seoTitle, dek, heroImage, updatedAt } = article.frontmatter;
+  const { title, seoTitle, dek, updatedAt } = article.frontmatter;
 
   return {
     title: pageTitle(seoTitle ?? title),
@@ -68,8 +68,9 @@ export async function generateMetadata({
       ...openGraphFor({ title, description: dek, url }),
       type: "article",
       modifiedTime: updatedAtTimestamp(updatedAt),
-      // With no photo, the share image comes from `opengraph-image.tsx`.
-      ...(heroImage ? { images: [heroImage] } : {}),
+      // The share image always comes from `opengraph-image.tsx` next to this
+      // file, with or without a hero photo: a file-based image overrides any
+      // `images` set here.
     },
   };
 }

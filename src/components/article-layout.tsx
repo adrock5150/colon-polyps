@@ -1,6 +1,11 @@
 import type { ReactNode } from "react";
-import type { Article } from "@/lib/content";
-import { getRelatedArticles } from "@/lib/content";
+import type { Article, ArticleFrontmatter } from "@/lib/content";
+import {
+  HERO_IMAGE_HEIGHT,
+  HERO_IMAGE_WIDTH,
+  IMAGE_LICENSES,
+  getRelatedArticles,
+} from "@/lib/content";
 import { getHub } from "@/lib/hubs";
 import { TableOfContents } from "@/components/table-of-contents";
 import { DisclaimerCallout } from "@/components/disclaimer-callout";
@@ -19,6 +24,31 @@ function formatDate(dateString: string) {
     day: "numeric",
     timeZone: "UTC",
   });
+}
+
+/**
+ * The credit under a hero image: who made it (linked to its source page),
+ * its license (linked to the license terms), and that it was changed. The
+ * CC BY and CC BY-SA licenses require all three.
+ */
+function ImageCredit({ frontmatter }: { frontmatter: ArticleFrontmatter }) {
+  const { imageAttribution, imageSourceUrl, imageLicense } = frontmatter;
+  if (!imageAttribution || !imageSourceUrl || !imageLicense) return null;
+  const linkClass = "underline underline-offset-2 hover:text-foreground";
+
+  return (
+    <figcaption className="mt-2 text-xs leading-relaxed text-muted-foreground">
+      Image:{" "}
+      <a href={imageSourceUrl} className={linkClass} rel="noopener">
+        {imageAttribution}
+      </a>
+      ,{" "}
+      <a href={IMAGE_LICENSES[imageLicense]} className={linkClass} rel="license noopener">
+        {imageLicense === "Public domain" ? "public domain" : imageLicense}
+      </a>
+      . Resized and reframed from the original.
+    </figcaption>
+  );
 }
 
 export function ArticleLayout({ article, children }: { article: Article; children: ReactNode }) {
@@ -45,17 +75,19 @@ export function ArticleLayout({ article, children }: { article: Article; childre
 
       {frontmatter.heroImage ? (
         <figure className="mt-8">
+          {/* Plain <img>: each file is already a resized 2:1 WebP, so it
+              needs no image optimization on request. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={frontmatter.heroImage}
             alt={frontmatter.heroImageAlt ?? ""}
-            className="w-full border border-border object-cover"
+            width={HERO_IMAGE_WIDTH}
+            height={HERO_IMAGE_HEIGHT}
+            fetchPriority="high"
+            decoding="async"
+            className="aspect-[2/1] h-auto w-full border border-border bg-muted object-cover"
           />
-          {frontmatter.imageAttribution ? (
-            <figcaption className="mt-2 text-xs text-muted-foreground">
-              Image source: {frontmatter.imageAttribution}
-            </figcaption>
-          ) : null}
+          <ImageCredit frontmatter={frontmatter} />
         </figure>
       ) : null}
 

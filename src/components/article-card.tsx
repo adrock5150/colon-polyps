@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Article } from "@/lib/content";
+import { HERO_IMAGE_HEIGHT, HERO_IMAGE_WIDTH } from "@/lib/content";
 import { ArrowRight } from "lucide-react";
 
 export function ArticleCard({ article }: { article: Article }) {
@@ -9,11 +10,17 @@ export function ArticleCard({ article }: { article: Article }) {
       className="group flex flex-col overflow-hidden border border-border bg-card transition-colors hover:border-primary"
     >
       {article.frontmatter.heroImage ? (
+        // Decorative here: the title beside it says what the card is. The
+        // file is a ready-made 2:1 WebP, so it needs no image optimization.
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={article.frontmatter.heroImage}
-          alt={article.frontmatter.heroImageAlt ?? ""}
-          className="h-44 w-full border-b border-border object-cover"
+          alt=""
+          width={HERO_IMAGE_WIDTH}
+          height={HERO_IMAGE_HEIGHT}
+          loading="lazy"
+          decoding="async"
+          className="h-44 w-full border-b border-border bg-muted object-cover"
         />
       ) : null}
       <div className="flex flex-1 flex-col p-5">

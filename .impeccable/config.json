@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-11-27T18:26:22.813Z",
         "reason": "user confirmed: grid-ruled paper is the documented design in DESIGN.md"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/components/article-layout.tsx"
+        ],
+        "createdAt": "2026-11-28T01:49:31.336Z",
+        "reason": "Claude: src is frontmatter.heroImage, rendered only when set and checked to exist by validateArticle"
       }
     ]
   }

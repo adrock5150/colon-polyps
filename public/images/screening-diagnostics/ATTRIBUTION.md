@@ -1,11 +1,77 @@
-# Image attributions — screening-diagnostics
+# Image attributions: screening-diagnostics
 
-This hub reuses the colonoscopy image stored in `public/images/colon-polyps/`.
+One entry per hero image in this folder. Each article shows its image's
+credit, license and "Resized and reframed from the original" under the
+image, from the article's `imageAttribution`, `imageLicense` and
+`imageSourceUrl` frontmatter. Keep that caption: the CC BY and CC BY-SA
+licenses require it.
 
-## colonoscopy-polyp.jpg
+## colonoscopy-what-to-expect.webp
 
-- **Source:** Wikimedia Commons — [File:Familial adenomatous polyposis as seen on sigmoidoscopy.jpg](https://commons.wikimedia.org/wiki/File:Familial_adenomatous_polyposis_as_seen_on_sigmoidoscopy.jpg)
-- **Author:** Samir (English Wikipedia)
-- **License:** CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/
-- **Attribution required:** Yes — "Samir, Wikimedia Commons (CC BY-SA 3.0)" is included as the on-page caption via each article's `imageAttribution` frontmatter field.
-- **Downloaded:** via `https://commons.wikimedia.org/wiki/Special:FilePath/Familial_adenomatous_polyposis_as_seen_on_sigmoidoscopy.jpg`
+- **Used on:** `/screening-diagnostics/colonoscopy-what-to-expect`
+- **Source page:** [File:Diagram showing a colonoscopy CRUK 060.svg](https://commons.wikimedia.org/wiki/File:Diagram_showing_a_colonoscopy_CRUK_060.svg) on Wikimedia Commons
+- **Author:** Cancer Research UK, which asks to be credited as "Cancer Research UK / Wikimedia Commons"
+- **Credit shown on the page:** Cancer Research UK / Wikimedia Commons
+- **License:** CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+- **Downloaded:** https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Diagram_showing_a_colonoscopy_CRUK_060.svg/960px-Diagram_showing_a_colonoscopy_CRUK_060.svg.png
+- **Changes:** Wikimedia Commons' 960 px wide PNG rendering of the SVG, placed whole on a white 2:1 background, resized to 1444 x 722 and converted to WebP (21 KB). Nothing else was changed.
+
+## fit-test-vs-colonoscopy.webp
+
+- **Used on:** `/screening-diagnostics/fit-test-vs-colonoscopy`
+- **Source page:** [File:Faecal Immunochemical Testing.jpg](https://commons.wikimedia.org/wiki/File:Faecal_Immunochemical_Testing.jpg) on Wikimedia Commons
+- **Author:** Whispyhistory
+- **Credit shown on the page:** Whispyhistory
+- **License:** CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+- **Downloaded:** https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Faecal_Immunochemical_Testing.jpg/1920px-Faecal_Immunochemical_Testing.jpg
+- **Changes:** Wikimedia Commons' 1920 px wide copy of the 2970 x 1676 original, cropped to 2:1 around the centre, resized to 1600 x 800 and converted to WebP (193 KB). Nothing else was changed.
+
+## how-often-colonoscopy.webp
+
+- **Used on:** `/screening-diagnostics/how-often-colonoscopy`
+- **Source page:** [File:Doctor advises patient.jpg](https://commons.wikimedia.org/wiki/File:Doctor_advises_patient.jpg) on Wikimedia Commons
+- **Author:** Bill Branson, National Cancer Institute
+- **Credit shown on the page:** Bill Branson, National Cancer Institute
+- **License:** Public domain, https://creativecommons.org/publicdomain/mark/1.0/
+- **Downloaded:** https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Doctor_advises_patient.jpg/1920px-Doctor_advises_patient.jpg
+- **Changes:** Wikimedia Commons' 1920 px wide copy of the 2700 x 1800 original, cropped to 2:1 around the centre, resized to 1600 x 800 and converted to WebP (160 KB). Nothing else was changed.
+
+## how-to-prepare-for-colonoscopy.webp
+
+- **Used on:** `/screening-diagnostics/how-to-prepare-for-colonoscopy`
+- **Source page:** [File:GaviLyte G.jpg](https://commons.wikimedia.org/wiki/File:GaviLyte_G.jpg) on Wikimedia Commons
+- **Author:** Whoisjohngalt
+- **Credit shown on the page:** Whoisjohngalt
+- **License:** CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+- **Downloaded:** https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/GaviLyte_G.jpg/1920px-GaviLyte_G.jpg
+- **Changes:** Wikimedia Commons' 1920 px wide copy of the 2982 x 3669 original, placed whole on a blurred, darkened copy of itself to fill a 2:1 frame, resized to 1600 x 800 and converted to WebP (30 KB). Nothing else was changed.
+
+## sigmoidoscopy-vs-colonoscopy.webp
+
+- **Used on:** `/screening-diagnostics/sigmoidoscopy-vs-colonoscopy`
+- **Source page:** [File:Diagram showing sigmoidoscopy.svg](https://commons.wikimedia.org/wiki/File:Diagram_showing_sigmoidoscopy.svg) on Wikimedia Commons
+- **Author:** Iruka13, adapted from a Cancer Research UK diagram; the file page's Attribution field reads "Cancer Research UK"
+- **Credit shown on the page:** Cancer Research UK / Wikimedia Commons, adapted by Iruka13
+- **License:** CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+- **Downloaded:** https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Diagram_showing_sigmoidoscopy.svg/960px-Diagram_showing_sigmoidoscopy.svg.png
+- **Changes:** Wikimedia Commons' 960 px wide PNG rendering of the SVG, placed whole on a white 2:1 background, resized to 1600 x 800 and converted to WebP (17 KB). Nothing else was changed.
+
+## understanding-colonoscopy-results.webp
+
+- **Used on:** `/screening-diagnostics/understanding-colonoscopy-results`
+- **Source page:** [File:Doctor consults with patient (8).jpg](https://commons.wikimedia.org/wiki/File:Doctor_consults_with_patient_(8).jpg) on Wikimedia Commons
+- **Author:** Bill Branson, National Cancer Institute
+- **Credit shown on the page:** Bill Branson, National Cancer Institute
+- **License:** Public domain, https://creativecommons.org/publicdomain/mark/1.0/
+- **Downloaded:** https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Doctor_consults_with_patient_%288%29.jpg/1920px-Doctor_consults_with_patient_%288%29.jpg
+- **Changes:** Wikimedia Commons' 1920 px wide copy of the 2700 x 1800 original, cropped to 2:1 around the centre, resized to 1600 x 800 and converted to WebP (137 KB). Nothing else was changed.
+
+## when-to-start-screening.webp
+
+- **Used on:** `/screening-diagnostics/when-to-start-screening`
+- **Source page:** [File:Couple consults with doctor.jpg](https://commons.wikimedia.org/wiki/File:Couple_consults_with_doctor.jpg) on Wikimedia Commons
+- **Author:** Rhoda Baer, National Cancer Institute
+- **Credit shown on the page:** Rhoda Baer, National Cancer Institute
+- **License:** Public domain, https://creativecommons.org/publicdomain/mark/1.0/
+- **Downloaded:** https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Couple_consults_with_doctor.jpg/1920px-Couple_consults_with_doctor.jpg
+- **Changes:** Wikimedia Commons' 1920 px wide copy of the 3035 x 2136 original, cropped to 2:1 around the centre, resized to 1600 x 800 and converted to WebP (194 KB). Nothing else was changed.

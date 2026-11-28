@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import type { Article } from "@/lib/content";
+import type { Article, ArticleFrontmatter } from "@/lib/content";
+import { IMAGE_LICENSES } from "@/lib/content";
 import type { Hub } from "@/lib/hubs";
 
 export const SITE_URL = "https://colon-polyps.com";
@@ -118,6 +119,24 @@ export function siteJsonLd() {
   };
 }
 
+/**
+ * An article's hero photo as an `ImageObject`, with who made it, its license
+ * and its source page, which Google Images can show next to the photo. No
+ * width or height: a few photos are smaller than 1600x800.
+ */
+function heroImageJsonLd(frontmatter: ArticleFrontmatter) {
+  const { heroImage, imageAttribution, imageSourceUrl, imageLicense } = frontmatter;
+  return {
+    "@type": "ImageObject",
+    url: `${SITE_URL}${heroImage}`,
+    contentUrl: `${SITE_URL}${heroImage}`,
+    caption: frontmatter.heroImageAlt,
+    creditText: imageAttribution,
+    license: imageLicense ? IMAGE_LICENSES[imageLicense] : undefined,
+    acquireLicensePage: imageSourceUrl,
+  };
+}
+
 export function articleJsonLd(article: Article) {
   const url = articleUrl(article);
   const { frontmatter } = article;
@@ -139,7 +158,11 @@ export function articleJsonLd(article: Article) {
     // is no `datePublished` because the original dates were not kept; do not
     // invent one.
     dateModified: updatedAtTimestamp(frontmatter.updatedAt),
-    image: frontmatter.heroImage ? `${SITE_URL}${frontmatter.heroImage}` : `${url}/opengraph-image`,
+    // The hero photo with its credit and license, then the share card. A
+    // page without a photo has the share card only.
+    image: frontmatter.heroImage
+      ? [heroImageJsonLd(frontmatter), `${url}/opengraph-image`]
+      : `${url}/opengraph-image`,
     // No `isAccessibleForFree` here: Google files any page that carries it
     // under "Paywalled Content", which this site has none of.
     isPartOf: { "@id": WEBSITE_ID },
