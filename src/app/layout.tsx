@@ -28,6 +28,9 @@ const monoFont = IBM_Plex_Mono({
   weight: ["400", "600"],
 });
 
+// Issued by impact.com when the site was added as a promotional channel.
+const IMPACT_SITE_VERIFICATION = "ea17e623-8211-44c1-99d1-1c248afedbf1";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: SITE_NAME,
@@ -58,6 +61,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${headingFont.variable} ${bodyFont.variable} ${monoFont.variable} h-full antialiased`}
     >
+      <head>
+        {/* Proves to impact.com (affiliate network) that this site is ours.
+            Impact reads a `value` attribute, not `content`, so this cannot go
+            through the `metadata` export, which only writes `content`. The
+            spread is there because React's types do not list `value` on
+            <meta>. The token is public by design: it is in the page source. */}
+        <meta name="impact-site-verification" {...{ value: IMPACT_SITE_VERIFICATION }} />
+      </head>
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <script
           type="application/ld+json"
