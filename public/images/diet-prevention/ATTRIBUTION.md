@@ -125,7 +125,3 @@ licenses require it.
 - **License:** CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
 - **Downloaded:** https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Personenwaage_%28fcm%29.jpg/1920px-Personenwaage_%28fcm%29.jpg
 - **Changes:** Wikimedia Commons' 1920 px wide copy of the 2546 x 1902 original, cropped to 2:1 around the centre, resized to 1600 x 800 and converted to WebP (86 KB). Nothing else was changed.
-
-## Not used by any article
-
-- `high-fiber-foods.jpg`: [Image D502-1](https://www.ars.usda.gov/oc/images/photos/may10/d502-1/) in the USDA Agricultural Research Service Image Gallery, by Peggy Greb (USDA ARS), public domain.

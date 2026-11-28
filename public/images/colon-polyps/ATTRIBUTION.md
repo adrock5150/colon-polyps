@@ -33,7 +33,7 @@ licenses require it.
 - **Author:** Samir at the English-language Wikipedia
 - **Credit shown on the page:** Samir at the English-language Wikipedia
 - **License:** CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
-- **Downloaded:** Not downloaded again: made from `colonoscopy-polyp.jpg` in this folder, which is byte-for-byte the Commons original at https://upload.wikimedia.org/wikipedia/commons/2/2b/Familial_adenomatous_polyposis_as_seen_on_sigmoidoscopy.jpg
+- **Downloaded:** https://upload.wikimedia.org/wikipedia/commons/2/2b/Familial_adenomatous_polyposis_as_seen_on_sigmoidoscopy.jpg (the original, which this folder used to hold as `colonoscopy-polyp.jpg`)
 - **Changes:** The original (521 x 457), placed whole on a black 2:1 background, resized to 914 x 457 and converted to WebP (27 KB). Nothing else was changed.
 
 ## hyperplastic-vs-adenomatous-polyps.webp
@@ -95,7 +95,3 @@ licenses require it.
 - **License:** CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
 - **Downloaded:** https://upload.wikimedia.org/wikipedia/commons/b/b7/Polyp_%28tubular_adenoma%29_in_sigmoid_colon.jpg
 - **Changes:** The original (1353 x 1046), cropped to 2:1 around the centre, resized to 1353 x 677 and converted to WebP (48 KB). Nothing else was changed.
-
-## Not used by any article
-
-- `colonoscopy-polyp.jpg`: [File:Familial adenomatous polyposis as seen on sigmoidoscopy.jpg](https://commons.wikimedia.org/wiki/File:Familial_adenomatous_polyposis_as_seen_on_sigmoidoscopy.jpg) on Wikimedia Commons, by Samir (English Wikipedia), CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). It is the original of `familial-adenomatous-polyposis.webp` above.

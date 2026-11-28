@@ -39,7 +39,3 @@ licenses require it.
 - **License:** CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
 - **Downloaded:** https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Kiwifruit_cross_section.jpg/1920px-Kiwifruit_cross_section.jpg
 - **Changes:** Wikimedia Commons' 1920 px wide copy of the 6880 x 5500 original, cropped to 2:1 around the centre, resized to 1600 x 800 and converted to WebP (144 KB). Nothing else was changed.
-
-## Not used by any article
-
-- `digestive-system-diagram.png`: [File:Digestive system simplified pa.png](https://commons.wikimedia.org/wiki/File:Digestive_system_simplified_pa.png) on Wikimedia Commons, by LadyofHats, released into the public domain by the author.

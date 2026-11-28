@@ -85,7 +85,3 @@ licenses require it.
 - **License:** CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
 - **Downloaded:** https://upload.wikimedia.org/wikipedia/commons/1/12/Blausen_0246_ColorectalCancer.png
 - **Changes:** The original (1024 x 768), placed whole on a white 2:1 background, resized to 1536 x 768 and converted to WebP (45 KB). Nothing else was changed.
-
-## Not used by any article
-
-- `colon-cancer-specimen.jpg`: [File:Colon cancer.jpg](https://commons.wikimedia.org/wiki/File:Colon_cancer.jpg) on Wikimedia Commons, by Emmanuelm (English Wikipedia), CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/).

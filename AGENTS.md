@@ -155,7 +155,3 @@ fails if a field is missing, the file is not there, or the license is not
 listed. The share image always comes from `opengraph-image.tsx`, not the
 photo. The JSON-LD lists the photo with its credit and license.
 
-The old shared images (`colon-cancer-specimen.jpg`,
-`digestive-system-diagram.png`, `colonoscopy-polyp.jpg`,
-`high-fiber-foods.jpg`) are no longer used by any article.
-
