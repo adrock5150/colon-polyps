@@ -33,7 +33,7 @@ salesy. The whole site is built as a numbered series of these charts.
   referenced in nav, headings, and URLs-adjacent copy), not filler. Do not
   add numbering anywhere it doesn't carry that same real identity.
 
-## Palette
+## Colors
 
 Defined as CSS custom properties in `src/app/globals.css`, consumed through
 Tailwind's `@theme inline` mapping.
@@ -88,7 +88,7 @@ Tailwind's `@theme inline` mapping.
 
 ## Components
 
-- `shadcn/ui` primitives stay, re-themed to the tokens above (sharp
+- shadcn/ui primitives stay, re-themed to the tokens above (sharp
   corners, blue focus rings, no rounded pill buttons).
 - Custom components: `SiteHeader`/`MobileNav`, `SiteFooter`, `HubHero`
   (now "Chart N" framing), `ArticleCard`, `ArticleIndex`, `ArticleLayout` +
@@ -116,7 +116,7 @@ Tailwind's `@theme inline` mapping.
   `opengraph-image.tsx` file beside each route): the page title on
   grid-ruled chart paper, with the hub's chart badge, hub name and site
   address along a blue bottom rule. They use the font that ships with
-  `next/og`, because the project carries no font file for Oswald.
+  next/og, because the project carries no font file for Oswald.
 
 ## Accessibility floor
 

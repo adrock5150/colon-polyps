@@ -22,5 +22,12 @@
         "reason": "Claude: src is frontmatter.heroImage, rendered only when set and checked to exist by validateArticle"
       }
     ]
+  },
+  "hook": {
+    "enabled": true,
+    "limits": {
+      "maxFindings": 5,
+      "maxChars": 8000
+    }
   }
 }
