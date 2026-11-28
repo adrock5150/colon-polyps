@@ -168,6 +168,44 @@
   .skip-link:focus {
     transform: translateY(0);
   }
+
+  /* The phone menu (MobileNav), a native modal <dialog>: it slides in from
+     the right over the page, which is dimmed, blurred and kept still. */
+  .mobile-nav::backdrop {
+    background: rgb(0 0 0 / 0.1);
+    backdrop-filter: blur(4px);
+  }
+  .mobile-nav[open] {
+    animation: mobile-nav-in 200ms ease-out;
+  }
+  .mobile-nav[open]::backdrop {
+    animation: mobile-nav-fade-in 200ms ease-out;
+  }
+  /* The reserved gutter stops the page shifting sideways when its scrollbar
+     goes away. */
+  html:has(.mobile-nav[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-nav[open],
+    .mobile-nav[open]::backdrop {
+      animation: none;
+    }
+  }
+}
+
+@keyframes mobile-nav-in {
+  from {
+    opacity: 0;
+    transform: translateX(2.5rem);
+  }
+}
+
+@keyframes mobile-nav-fade-in {
+  from {
+    opacity: 0;
+  }
 }
 
 @layer utilities {

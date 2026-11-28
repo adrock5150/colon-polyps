@@ -20,10 +20,12 @@ const bodyFont = Archivo({
   weight: ["400", "500", "600", "700"],
 });
 
+// Only the weights the site uses: each one is a separate file that every
+// page preloads.
 const monoFont = IBM_Plex_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "600"],
 });
 
 export const metadata: Metadata = {
