@@ -26,6 +26,10 @@ const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const MANIFEST = join(ROOT, "src", "lib", "hero-image-variants.json");
 const WIDTHS = [800, 1200];
 const QUALITY = 75;
+// The same rule `validateArticle` applies to `heroImage`. Any other path
+// (a .jpg, capitals) would give its copies the original's own name, and
+// writing them would overwrite the original.
+const HERO_IMAGE_PATH = /^\/images\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/;
 
 const variantPath = (image, width) => image.replace(/\.webp$/, `-${width}.webp`);
 const sha1 = (buffer) => createHash("sha1").update(buffer).digest("hex");
@@ -58,6 +62,11 @@ const manifest = {};
 let made = 0;
 
 for (const image of [...images].sort()) {
+  if (!HERO_IMAGE_PATH.test(image)) {
+    console.error(`Skipped: ${image} is not a path such as "/images/<hub>/<name>.webp" (fix the article's heroImage first)`);
+    process.exitCode = 1;
+    continue;
+  }
   const file = join(ROOT, "public", image);
   if (!existsSync(file)) {
     console.error(`Missing: public${image} (fix the article's heroImage first)`);
@@ -86,7 +95,12 @@ for (const image of [...images].sort()) {
 await write(MANIFEST, `${JSON.stringify(manifest, null, 2)}\n`);
 console.log(`${images.size} hero images, ${made} copies made.`);
 
-const used = new Set(Object.entries(manifest).flatMap(([image, e]) => e.variants.map((w) => variantPath(image, w))));
+// Every file an article uses, its own images included: an image whose name
+// ends in a number (screening-at-45.webp) looks like a copy to the test below.
+const used = new Set([
+  ...images,
+  ...Object.entries(manifest).flatMap(([image, e]) => e.variants.map((w) => variantPath(image, w))),
+]);
 for (const hub of readdirSync(join(ROOT, "public", "images"), { withFileTypes: true }).filter((d) => d.isDirectory())) {
   for (const name of readdirSync(join(ROOT, "public", "images", hub.name))) {
     const image = `/images/${hub.name}/${name}`;
