@@ -1,6 +1,6 @@
 # Medical accuracy review: colon-polyps.com, all 47 articles
 
-Date: 2026-11-28. Done by Claude, acting as a reviewing physician (gastroenterology, GI oncology, nutrition epidemiology). Method: the fact-checker skill (pull out every claim that can be checked, look for evidence on both sides, rate each claim). Evidence came from both PubMed connectors, plus the cited source pages where they could be fetched. Nothing in `content/` was edited.
+Date: 2026-11-28. Done by Claude, acting as a reviewing physician (gastroenterology, GI oncology, nutrition epidemiology). Method: the fact-checker skill (pull out every claim that can be checked, look for evidence on both sides, rate each claim). Evidence came from both PubMed connectors, plus the cited source pages where they could be fetched. The review itself edited nothing in `content/`. The fixes that followed are listed in the two status sections below.
 
 This is an AI review, not a substitute for sign-off by a licensed physician. Mayo Clinic, CDC, HHS and NIH ODS pages block scripted requests, so claims sourced to them were checked against clinical knowledge only and not against the live page.
 
@@ -12,7 +12,29 @@ All 26 Important issues below were fixed in the 23 articles on the same day. Eac
 - The FAP upper-endoscopy start age now reads "between ages 20 and 25" in both FAP articles.
 - The NCCN germline-testing advice in lynch-syndrome-fap is attributed to NCCN in the text but not linked, because NCCN's guidelines need a login.
 
-The Minor issues listed in the hub sections are not fixed yet.
+## Status: Minor issues fixed (2026-11-28)
+
+104 of the 105 Minor issues in the hub sections were fixed the same day, in 44 articles:
+
+| Hub | Fixed | Skipped |
+| --- | --- | --- |
+| colon-polyps | 13 | 0 |
+| colon-cancer | 17 | 0 |
+| screening-diagnostics | 22 | 0 |
+| diet-prevention | 30 | 0 |
+| colon-cleansing and product-reviews | 22 | 1 |
+
+The one skip is "results have been mixed" in best-probiotics-colon-health. Its hub section marks the fix optional and says the wording does not mislead.
+
+Each new inline link is also in that article's frontmatter `sources`. Each new PubMed record was checked in PubMed against its title, journal and abstract. Where a sentence leaned on a detail outside the abstract, the full text was read. `npm run lint` and `npm run build` pass. Some wording differs from what the hub sections suggested:
+
+- **fit-test-vs-colonoscopy:** the follow-up colonoscopy after a positive home test is not described as always covered. ACS says some insurers bill it as diagnostic, so the page tells readers to ask their plan first.
+- **fit-test-vs-colonoscopy:** the cited 2026 review (Int J Cancer, PMID 42423119) says FIT accuracy depends on the cut-off. It says nothing about brands, so the page now says kits differ in their cut-off rather than citing the review for brand differences.
+- **understanding-colonoscopy-results:** "repeat within 1 year" after an incomplete exam was left out, because neither cited guideline's readable text says it. Poor prep and a scope blocked by a narrowing are now described as separate cases.
+- **how-colorectal-cancer-spreads:** the heading was kept and answered in its first sentence, not renamed.
+- **best-probiotics-colon-health:** the page does not claim that the products listed lack the *C. difficile* strains, because their formulas could not be checked.
+
+Not checked against the live page: figures sourced to WCRF report grades, the Dietary Guidelines fiber targets, and Mayo, CDC and ODS pages. Those pages block scripted requests or could not be read.
 
 ## Bottom line
 
