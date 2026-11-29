@@ -181,3 +181,29 @@ listed, or the phone-sized copies are missing or were made from an earlier
 version of the image. The share image always comes from `opengraph-image.tsx`, not the
 photo. The JSON-LD lists the photo with its credit and license.
 
+
+## Medical review before an article is published (owner rule, 2026-11-29)
+
+Every new article, and every edit that adds or changes a health claim, goes
+through two checks before it is merged or published. There are no exceptions,
+including for articles suggested by the content ideas in the site-analytics
+dashboard: those are topics, not finished work.
+
+1. **The fact-checker skill** (`anthropic-skills:fact-checker`), run on the
+   whole draft. Every claim it marks false, unsupported, outdated or
+   overstated is corrected or cut. Nothing it flags is published as written.
+2. **PubMed**, through the PubMed connector (`search_articles`,
+   `get_article_metadata`, `get_full_text_article`). Check each medical claim
+   (a cause, a risk, how common something is, what a diet, supplement, test
+   or treatment does, and every number) against PubMed-indexed research.
+   Prefer guidelines, systematic reviews and meta-analyses over single
+   studies, and recent work over old. A claim the research does not support
+   is reworded to what it does support, or removed. Cite the papers that
+   carry the key claims in the article's sources, with their PubMed links.
+
+**Record both checks in the pull request**: what the fact-checker flagged and
+what changed, and each claim checked against PubMed with its PMID. A pull
+request without that record does not get merged.
+
+The checks catch errors; they do not make a page medical advice. Keep the
+plain-language, no-miracle-claims tone, and keep the medical disclaimer.
