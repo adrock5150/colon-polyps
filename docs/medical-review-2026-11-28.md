@@ -2,7 +2,7 @@
 
 Date: 2026-11-28. Done by Claude, acting as a reviewing physician (gastroenterology, GI oncology, nutrition epidemiology). Method: the fact-checker skill (pull out every claim that can be checked, look for evidence on both sides, rate each claim). Evidence came from both PubMed connectors, plus the cited source pages where they could be fetched. The review itself edited nothing in `content/`. The fixes that followed are listed in the two status sections below.
 
-This is an AI review, not a substitute for sign-off by a licensed physician. Mayo Clinic, CDC, HHS and NIH ODS pages block scripted requests, so claims sourced to them were checked against clinical knowledge only and not against the live page.
+This is an AI review, not a substitute for sign-off by a licensed physician. Mayo Clinic, CDC, HHS and NIH ODS pages block scripted requests, so claims sourced to them were first checked against clinical knowledge only. On 2026-11-29 they were read in Chrome; see "Status: Mayo Clinic, CDC, HHS and NIH ODS pages read in Chrome".
 
 ## Status: Important issues fixed (2026-11-28)
 
@@ -65,7 +65,50 @@ Not verified, and left out or worded cautiously for that reason:
 - Whether the 2025-2030 Dietary Guidelines give a fiber gram target. The PDF was not downloaded, so the page does not say either way.
 - The ACS coverage page does not plainly state the rule for private plans after a positive stool test, so the page tells readers to ask their plan.
 - RAPIDO's 5-year pelvic-recurrence finding was not read, so the page gives only the 3-year primary result.
-- Mayo Clinic, CDC, HHS and NIH ODS pages still block scripted requests; claims sourced to them were not re-read.
+- Mayo Clinic, CDC, HHS and NIH ODS pages still block scripted requests; claims sourced to them were not re-read. They were read in Chrome the same day: see the next section.
+
+## Status: Mayo Clinic, CDC, HHS and NIH ODS pages read in Chrome (2026-11-29)
+
+These sites answer scripts with 403, so their pages were opened in Chrome (Claude in Chrome) and their text read from the rendered page. ODS Health Professional sheets hide most of their text in collapsed sections, so their full text was read, not only what is visible. Every page loaded at the cited address; none redirected or showed a bot check.
+
+| Site | Pages read | Page dates | Result |
+| --- | --- | --- | --- |
+| Mayo Clinic | 11 | Feb 2025 to Sept 2026 | Nearly all claims supported. 4 articles needed fixes; 4 colon-cancer articles cited the Treatment tab for topics it does not cover. |
+| NIH ODS | 4 (calcium and vitamin D, consumer and professional) | Nov 2022 to June 2026 | Most claims supported. Dose-per-sitting, supplement forms, a trial summary and a contraindication list needed fixes. |
+| CDC | risk factors, screening, physical activity, sleep, colorectal cancer, Dietary Guidelines history | to June 2026 | Two sources were hub pages with no facts on them; the higher-risk screening line went further than CDC. |
+| HHS | 2020 Surgeon General's report, landing page and key findings | 2020, 2024 | The landing page does not mention cancer; the key-findings page supports colon and rectal cancer. Nothing on either supports better surgery or wound healing. |
+
+Fixed in 19 articles, each now `updatedAt: "2026-11-29"`. `npm run lint` and `npm run build` pass. New inline links are in each article's frontmatter `sources`.
+
+- **natural-ways-to-stay-regular:** Mayo's water page was rewritten (Jan 2026) and no longer names the National Academies or gives separate figures for women and men. The page now says some studies suggest 11.5 to 15.5 cups (2.7 to 3.7 L) of total fluid a day. Bathroom routine "after a meal", not "after breakfast".
+- **do-colon-cleanses-work:** Mayo says coffee enemas have been linked to "many" deaths; the page no longer says "only a few". The 1980 JAMA report (PMID 7420666) is kept for the potassium deaths. Enemas "empty the colon", as Mayo puts it.
+- **colon-hydrotherapy-risks:** the risk list now matches Mayo: infection (equipment used once), a tear in the rectum from the tube, electrolyte changes, dehydration, cramping, bloating, diarrhea, upset stomach and vomiting, worse symptoms with colitis or a blocked intestine. Dropped because no source supports them: session length and fills, hemorrhoids and fissures, the "should avoid" list (diverticulitis, pregnancy, colon surgery) and "not FDA-approved". The page now says to check with a doctor first with any medicines or digestive, kidney or heart disease.
+- **lynch-syndrome-fap:** Lynch syndrome "used to be called" HNPCC. "Grow faster" removed.
+- **colorectal-cancer-staging, types-of-colorectal-cancer, life-after-colorectal-cancer:** the Mayo Treatment tab removed from `sources`; it covers none of these topics. how-colorectal-cancer-spreads keeps it, relabeled "Diagnosis and Treatment", for surgery on distant spread.
+- **best-calcium-supplements:** absorption is best at 500 mg or less per dose (ODS), not "500 to 600 mg". Carbonate is 40% calcium against 21% for citrate; "cheaper" and "acid-reducing medication" removed, as neither ODS nor Mayo says them. Interactions: thyroid medicine, some antibiotics and lithium (Mayo, ODS); iron removed.
+- **best-vitamin-d-supplements:** toxicity effects follow Mayo (high blood calcium, with upset stomach, vomiting, weakness, frequent urination, bone pain, kidney stones), with no time frame. The caution now names the thiazide water pill, older age, kidney disease and a parathyroid problem, as ODS does; sarcoidosis removed, as neither page mentions it.
+- **calcium-vitamin-d-colon-health:** the 17-cohort analysis is now cited to the paper (McCullough, JNCI 2019, PMID 29912394), which confirms 17 cohorts, 5,706 cases and 7,107 controls, a 31% higher risk below 12 ng/mL, 19% to 27% lower at 30 to under 40 ng/mL, and a stronger link in women. The adenoma-recurrence trial now reads 1,000 IU a day for 3 to 5 years, no effect during or after, as ODS summarizes it (not "10 years"). The bile-acid explanation removed; neither ODS nor ACS mentions it.
+- **alcohol-smoking-polyp-risk:** the quitting section cites the Surgeon General's key findings (HHS): lower risk of 12 cancers including colon and rectum; lower heart disease, stroke and COPD risk; up to a decade of life gained. The surgery and wound-healing claim removed.
+- **what-is-colorectal-cancer:** the CDC source now points at Colorectal Cancer Basics, not the hub page.
+- **sleep-stress-digestive-health:** the CDC source now points at About Sleep, not the hub page; screens off at least 30 minutes before bed (CDC) replaces the blue-light claim.
+- **fit-test-vs-colonoscopy:** higher-risk people "may need to start earlier or be screened more often" (CDC), not "colonoscopy is usually recommended over stool tests".
+- **fiber-and-colon-polyp-risk (body and FAQ):** the 2025-2030 Dietary Guidelines website (realfood.gov) gives no gram target; it advises fiber-rich whole grains, 2 to 4 servings a day. "January 2026" removed, as the guidelines' own history page gives only the year.
+- **what-causes-colon-polyps:** smoking is linked to adenomas and more strongly to high-risk ones (Botteri, Gastroenterology 2008, PMID 18242207), not "strongly linked to larger" ones. Diabetes cited to Mayo, without "independently". "By 60, a significant portion" replaced with Mayo's "most people with colon polyps are 45 or older".
+- **weight-insulin-colon-cancer:** the diabetes claim now cites the ACS Type 2 Diabetes and Cancer page and a 15-study meta-analysis (Larsson, JNCI 2005, PMID 16288121: about 30% higher risk). "Even if they are not obese" removed; the page says shared risk factors make the effects hard to separate. The subhead no longer calls insulin resistance an independent risk factor.
+- **how-to-prepare-for-colonoscopy:** tell your doctor about iron and fiber supplements, who may ask you to stop them, rather than an instruction to stop.
+
+Checked and left as they are:
+
+- colon-polyp-symptoms gives "more than a few days" for a bowel change; Mayo says longer than a week. The line follows ACS.
+- best-fiber-supplements says methylcellulose causes less gas than psyllium. Mayo does not say it, but the line is not attributed to Mayo.
+- what-is-a-colon-polyp calls hamartomatous polyps rare; Mayo adds that one in a child is usually harmless. Not wrong.
+- Mayo's constipation page gives 25 to 34 g of fiber; the articles give 22 to 34 g from NIDDK and the 2020-2025 Dietary Guidelines.
+
+Still not verified:
+
+- Whether the full 2025-2030 Dietary Guidelines document gives a fiber gram target. Only the website was read; the page says what the website says.
+- Mayo's colon cancer Stages tab was not opened, so no Mayo page is cited for staging.
+- The ACS private-plan rule and RAPIDO's 5-year result, as before.
 
 ## Bottom line
 
