@@ -36,6 +36,37 @@ Each new inline link is also in that article's frontmatter `sources`. Each new P
 
 Not checked against the live page: figures sourced to WCRF report grades, the Dietary Guidelines fiber targets, and Mayo, CDC and ODS pages. Those pages block scripted requests or could not be read.
 
+## Status: Re-check of the fixes (2026-11-29)
+
+The text the two fix commits changed (325b82a and faad1dc, 44 articles) was fact-checked again, one pass per hub, the same way as the first review. Every PubMed record a proposed fix leaned on was opened and checked against its abstract before the edit.
+
+| Hub | Claims checked | Accurate | Problems found |
+| --- | --- | --- | --- |
+| colon-polyps | 52 | 49 | 3 Minor |
+| colon-cancer | 61 | 49 | 12 Minor |
+| screening-diagnostics | 38 | 33 | 5 Minor, 1 missing citation |
+| diet-prevention | 69 | 62 | 1 Important (in two places), 5 Minor, 2 clashes with unchanged text |
+| colon-cleansing and product-reviews | 49 | 44 | 1 Important, 4 Minor |
+
+All were fixed in 22 articles, each now `updatedAt: "2026-11-29"`. `npm run lint` and `npm run build` pass. The main changes:
+
+- **best-vitamin-d-supplements (Important):** the intro now gives the Endocrine Society's 2024 advice (PMID 38828931): healthy adults under 75 should not take more than the recommended intake without a reason, and every product on the page is above it.
+- **fiber-and-colon-polyp-risk (Important, body and FAQ):** the 22 to 34 g fiber target is now dated to the 2020-2025 Dietary Guidelines, and the page notes the 2025-2030 edition released in January 2026.
+- **fit-test-vs-colonoscopy:** Cologuard Plus false-positive rate (about 9 in 100, against about 5 in 100 for FIT, from BLUE-C, PMID 38477986); bleeding and perforation rates after a positive stool test; coverage wording limited to what ACS says; sigmoidoscopy "less than half of the colon".
+- **how-often-colonoscopy:** the 3-to-6-month exam after an obstructing cancer is now cited to the 2016 Multi-Society Task Force guideline (PMID 26892199).
+- **how-to-prepare-for-colonoscopy:** the one-day diet change applies to most people, not everyone (PMID 40035345).
+- **best-fiber-supplements:** the wheat-bran trial is now cited (PMID 10770980). A reviewer proposed PMID 10770981, which is an unrelated cardiology paper.
+- **colon-cancer hub:** EGFR drugs work alone only without KRAS, NRAS or BRAF changes, and the BRAF and KRAS G12C drugs are given with them; HER2 named separately; mismatch-repair results matter most for stage 2 to 4; RAPIDO described by its primary result (PMID 33301740); young-onset symptom timing from PMID 37138415; germline-testing figures from PMID 27978560; portal drainage limited to the colon and upper rectum; imatinib's first-line use reworded.
+- **lynch-syndrome-fap:** the FAP upper-endoscopy start now reads "between ages 20 and 30, depending on the guideline", because the cited ACG guideline says 25 to 30. This replaces the "20 and 25" noted in the first status section for this article; colon-polyps/familial-adenomatous-polyposis still says 20 to 25, which matches NCI.
+- **diet-prevention:** the serrated-polyp risk from smoking is now cited (PMID 27639804); alcohol wording matched to the alcohol article; the CaPP3 dose result described as non-inferiority not shown (PMID 42425127); the bacon portion dropped; weight and insulin claims softened to what the sources support.
+
+Not verified, and left out or worded cautiously for that reason:
+
+- Whether the 2025-2030 Dietary Guidelines give a fiber gram target. The PDF was not downloaded, so the page does not say either way.
+- The ACS coverage page does not plainly state the rule for private plans after a positive stool test, so the page tells readers to ask their plan.
+- RAPIDO's 5-year pelvic-recurrence finding was not read, so the page gives only the 3-year primary result.
+- Mayo Clinic, CDC, HHS and NIH ODS pages still block scripted requests; claims sourced to them were not re-read.
+
 ## Bottom line
 
 - **No Critical issues.** No article says anything flatly dangerous. Every prevention article says that lifestyle changes do not replace screening.
