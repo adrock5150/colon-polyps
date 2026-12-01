@@ -78,12 +78,35 @@ can do).
    - `<AffiliateButton asin="..." label="..." />` (or `offer="..."`) for a
      single affiliate CTA
    - `<AdSlot zoneId="unique-id" />` for a Sovrn placement
-4. The page route, TOC, sources list, related articles, share image, and
+4. Fact-check the article before it leaves `draft`, and again after any
+   edit that adds or changes a medical claim:
+   - Run the `fact-checker` skill (plugin `fact-checker`) on the article:
+     list every claim that can be checked, look for evidence on both
+     sides, and rate each one.
+   - Check every claim that rests on a study in the PubMed connector.
+     Open the record and confirm its title, journal and abstract say what
+     the sentence says; read the full text when the sentence leans on a
+     detail outside the abstract. Add the record to `sources` as
+     `https://pubmed.ncbi.nlm.nih.gov/<PMID>/`.
+   - Read each cited Mayo Clinic, CDC, HHS, NIH ODS, ACS or NCI page
+     itself. Mayo Clinic, CDC and HHS refuse scripts, so open those in
+     Chrome.
+   - Also use these connectors when they are connected in the session:
+     Clinical Trials (ClinicalTrials.gov design, status and results);
+     Arca FDA, Trials & PubMed (FDA drug labels and guidance, for the
+     supplement and stool-softener pages); and Elicit, SciSpace,
+     Consensus or Wiley Scholar Gateway to find further studies on a
+     claim. What they find is a lead: cite the PubMed record or the
+     source page, never the connector.
+   - If the fact-checker skill or the PubMed connector is not available
+     in the session, say so and stop before publishing. If one of the
+     other connectors is missing, say which and carry on without it.
+5. The page route, TOC, sources list, related articles, share image, and
    JSON-LD are generated automatically from the file — no route file to
    create per article. Related articles are picked by shared vocabulary
    across all hubs (`getRelatedArticles`), so a new article needs no manual
    linking to appear under others.
-5. The hub page lists the new article A to Z under "More articles". To put
+6. The hub page lists the new article A to Z under "More articles". To put
    it under "Start here" instead, add its slug to that hub's `startHere`
    in `src/lib/hubs.ts`.
 
