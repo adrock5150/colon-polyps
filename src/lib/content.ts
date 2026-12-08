@@ -280,6 +280,36 @@ export function listAllArticles(hubs: HubSlug[]): Article[] {
 }
 
 /**
+ * The `count` most recently updated articles across all hubs, newest first.
+ * Many articles share an update date, so among articles with the same date
+ * the hubs take turns: otherwise the first hub in `HUBS` would fill the list.
+ */
+export function listRecentlyUpdated(hubs: HubSlug[], count: number): Article[] {
+  const byDate = new Map<string, Article[][]>();
+  for (const [hubIndex, hub] of hubs.entries()) {
+    for (const article of listArticles(hub)) {
+      const perHub = byDate.get(article.frontmatter.updatedAt) ?? hubs.map(() => []);
+      perHub[hubIndex].push(article);
+      byDate.set(article.frontmatter.updatedAt, perHub);
+    }
+  }
+  const recent: Article[] = [];
+  const dates = [...byDate.keys()].sort(
+    (a, b) => new Date(b).getTime() - new Date(a).getTime()
+  );
+  for (const date of dates) {
+    const perHub = byDate.get(date)!;
+    for (let round = 0; perHub.some((list) => round < list.length); round++) {
+      for (const list of perHub) {
+        if (round < list.length) recent.push(list[round]);
+        if (recent.length === count) return recent;
+      }
+    }
+  }
+  return recent;
+}
+
+/**
  * Splits a hub's articles into the few to read first (in the order given in
  * `hubs.ts`) and the rest, A to Z by title. The hub page and `/llms.txt`
  * both list a hub's articles in this order.

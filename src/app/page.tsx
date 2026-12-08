@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BookOpenCheck } from "lucide-react";
 import { HUBS } from "@/lib/hubs";
-import { collectCitedSources, listAllArticles } from "@/lib/content";
+import { collectCitedSources, listAllArticles, listRecentlyUpdated } from "@/lib/content";
 import { ArticleCard } from "@/components/article-card";
 import { ChartBadge } from "@/components/chart-badge";
 import { EvidenceBoard } from "@/components/evidence-board";
@@ -12,7 +12,7 @@ import { SITE_DESCRIPTION, SITE_URL, openGraphFor } from "@/lib/seo";
 // page's own address to the share tags.
 export const metadata: Metadata = {
   openGraph: openGraphFor({
-    title: "Colon Polyps Guide — Polyps, Colon Cleansing & Prevention",
+    title: "Colon Polyps Guide — Polyps, Colon Cancer & Screening",
     description: SITE_DESCRIPTION,
     url: SITE_URL,
   }),
@@ -46,7 +46,7 @@ function FeaturedCard({
 
 export default function Home() {
   const allArticles = listAllArticles(HUBS.map((hub) => hub.slug));
-  const recentArticles = allArticles.slice(0, 6);
+  const recentArticles = listRecentlyUpdated(HUBS.map((hub) => hub.slug), 6);
   const citedSources = collectCitedSources(allArticles);
 
   return (
@@ -54,7 +54,7 @@ export default function Home() {
       <section className="chart-grid border-b-2 border-primary">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
           <h1 className="max-w-2xl font-heading text-4xl font-bold uppercase leading-[1.05] text-foreground sm:text-5xl">
-            Straight answers about colon polyps and colon cleansing
+            Straight answers about colon polyps, colon cancer and screening
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
             No scare tactics, no miracle cures. Just plain-language

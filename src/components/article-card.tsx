@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Article } from "@/lib/content";
 import { HERO_IMAGE_HEIGHT, HERO_IMAGE_WIDTH } from "@/lib/content";
+import { formatDate } from "@/lib/format-date";
 import { ArrowRight } from "lucide-react";
 
 export function ArticleCard({ article }: { article: Article }) {
@@ -31,6 +32,10 @@ export function ArticleCard({ article }: { article: Article }) {
         <h3 className="font-heading text-lg font-bold uppercase leading-snug text-foreground">
           {article.frontmatter.title}
         </h3>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Updated{" "}
+          <time dateTime={article.frontmatter.updatedAt}>{formatDate(article.frontmatter.updatedAt)}</time>
+        </p>
         <p className="mt-2 flex-1 text-base leading-relaxed text-muted-foreground">
           {article.frontmatter.dek}
         </p>

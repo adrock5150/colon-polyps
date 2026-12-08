@@ -17,8 +17,9 @@ export function SiteFooter() {
               Colon Polyps Guide
             </span>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
-              Independent, citation-backed information on colon polyps and colon
-              cleansing. We are not a medical provider.
+              Independent, citation-backed information on colon polyps, colon
+              cancer, screening, cleansing and diet. We are not a medical
+              provider.
             </p>
           </div>
 

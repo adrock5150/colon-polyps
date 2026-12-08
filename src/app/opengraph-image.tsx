@@ -13,7 +13,7 @@ export const contentType = SHARE_IMAGE_TYPE;
 /** Share image for the home page and for any page without a closer one (the legal pages). */
 export default function Image() {
   return renderShareImage({
-    title: "Straight answers about colon polyps and colon cleansing",
+    title: "Straight answers about colon polyps, colon cancer and screening",
     label: SITE_NAME,
   });
 }

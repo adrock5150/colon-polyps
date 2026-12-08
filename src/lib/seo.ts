@@ -6,7 +6,7 @@ import type { Hub } from "@/lib/hubs";
 export const SITE_URL = "https://colon-polyps.com";
 export const SITE_NAME = "Colon Polyps Guide";
 export const SITE_DESCRIPTION =
-  "Independent, citation-backed information on colon polyps, colon cleansing methods, screening, and diet-based prevention.";
+  "Independent, citation-backed information on colon polyps, colorectal cancer, colonoscopy and screening, colon cleansing, and diet-based prevention.";
 
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;

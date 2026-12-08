@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: SITE_NAME,
   title: {
-    default: "Colon Polyps Guide — Polyps, Colon Cleansing & Prevention",
+    default: "Colon Polyps Guide — Polyps, Colon Cancer & Screening",
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,

@@ -12,19 +12,9 @@ import { DisclaimerCallout } from "@/components/disclaimer-callout";
 import { RelatedArticles } from "@/components/related-articles";
 import { ChartBadge } from "@/components/chart-badge";
 import { extractToc } from "@/lib/toc";
+import { formatDate } from "@/lib/format-date";
 import Link from "next/link";
 
-function formatDate(dateString: string) {
-  // `updatedAt` is a plain date ("2026-11-26"), which JavaScript reads as
-  // midnight UTC. Format it in UTC too, or it shows as the day before in
-  // any timezone behind UTC.
-  return new Date(dateString).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    timeZone: "UTC",
-  });
-}
 
 /**
  * The credit under a hero image: who made it (linked to its source page),
