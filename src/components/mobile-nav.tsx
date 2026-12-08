@@ -4,15 +4,20 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { Menu, XIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { HUBS } from "@/lib/hubs";
 import { ChartBadge } from "@/components/chart-badge";
+import { useCurrent, type NavHub } from "@/components/nav-links";
+import { cn } from "@/lib/utils";
 
 // The phone menu is the browser's own modal <dialog>, not a dialog library
 // shipped in every page's JavaScript. The browser keeps keyboard focus inside
 // it, closes it on Escape (and Android's back gesture) and hands focus back
 // to the menu button. Its backdrop, slide-in and scroll lock are
 // `.mobile-nav` in globals.css.
-export function MobileNav() {
+const LINK =
+  "flex min-h-12 items-center gap-2.5 px-2 py-2.5 text-base font-medium transition-colors hover:bg-secondary hover:text-primary";
+
+export function MobileNav({ hubs }: { hubs: NavHub[] }) {
+  const current = useCurrent();
   const dialog = useRef<HTMLDialogElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
@@ -28,7 +33,7 @@ export function MobileNav() {
   }
 
   return (
-    <div className="xl:hidden">
+    <div className="lg:hidden">
       <Button
         variant="ghost"
         size="icon"
@@ -59,18 +64,43 @@ export function MobileNav() {
               Colon Polyps Guide
             </h2>
           </div>
-          <nav aria-label="Primary" className="flex flex-col gap-1 px-4">
-            {HUBS.map((hub) => (
-              <Link
-                key={hub.slug}
-                href={`/${hub.slug}`}
-                onClick={close}
-                className="flex min-h-12 items-center gap-2.5 px-2 py-2.5 text-base font-medium text-foreground/85 transition-colors hover:bg-secondary hover:text-primary"
-              >
-                <ChartBadge n={hub.chartNumber} />
-                {hub.navLabel}
-              </Link>
-            ))}
+          <nav aria-label="Primary" className="flex flex-col gap-1 px-4 pb-4">
+            <Link
+              href="/"
+              onClick={close}
+              aria-current={current("/")}
+              className={cn(LINK, current("/") ? "bg-secondary text-primary" : "text-foreground/85")}
+            >
+              Home
+            </Link>
+            {hubs.map((hub) => {
+              const href = `/${hub.slug}`;
+              const state = current(href);
+              return (
+                <Link
+                  key={hub.slug}
+                  href={href}
+                  onClick={close}
+                  aria-current={state}
+                  className={cn(LINK, state ? "bg-secondary text-primary" : "text-foreground/85")}
+                >
+                  <ChartBadge n={hub.chartNumber} />
+                  {hub.navLabel}
+                </Link>
+              );
+            })}
+            <Link
+              href="/about"
+              onClick={close}
+              aria-current={current("/about")}
+              className={cn(
+                LINK,
+                "mt-2 border-t border-border pt-4",
+                current("/about") ? "text-primary" : "text-foreground/85",
+              )}
+            >
+              About this site
+            </Link>
           </nav>
         </div>
         {/* 44px, in the same spot as the menu button that opened the panel. */}

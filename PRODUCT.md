@@ -19,10 +19,11 @@ information who may not have a medical trigger at all.
 
 ## Product Purpose
 
-An independent, citation-backed information resource on colon polyps and
-colon cleansing — explaining what polyps are, whether cleansing methods do
-anything real, and what the research actually supports on diet and
-prevention — so a visitor can leave knowing more than they did and knowing
+An independent, citation-backed information resource in six hubs: colon
+polyps, colon cancer, screening and diagnostics, colon cleansing, diet and
+prevention, and product comparisons — explaining what polyps are, how
+screening works, whether cleansing methods do anything real, and what the
+research actually supports on diet and prevention — so a visitor can leave knowing more than they did and knowing
 what to ask a doctor about, without being sold fear or a miracle fix.
 
 ## Positioning
@@ -48,32 +49,40 @@ read-and-leave reference site with occasional affiliate/ad clicks.
 ## Capabilities and Constraints
 
 - Monetized via Amazon Associates affiliate links, other affiliate
-  networks, and Sovrn Ad Exchange display advertising (all currently wired
-  to placeholder IDs pending real account setup).
+  networks (impact.com for the FIT kits), and Sovrn Ad Exchange display
+  advertising. Each one stays off, or shows a plain placeholder, until its
+  ID is set (see "Monetization config" in AGENTS.md).
+- Product pages compare products from their labels; nothing is tested,
+  ranked or priced on the page, and affiliate links stay off symptom and
+  cleanse articles.
 - No real clinician, medical reviewer, or named credential stands behind
   the content — this is a durable, explicitly-disclosed constraint, not a
   gap to fill later with a fabricated persona.
 - Content is authored/edited by the site owner (via this coding agent), not
-  crowdsourced or user-submitted.
+  crowdsourced or user-submitted. Every article is fact-checked against
+  its cited sources (PubMed records, and the NIH, CDC, ACS, NCI and Mayo
+  Clinic pages themselves) before it leaves draft; the steps are in
+  AGENTS.md, and the About page describes them to readers.
 - Legal/compliance surface required by the monetization model: Medical
   Disclaimer, Affiliate Disclosure, Privacy Policy, Terms of Use, and a
   cookie-consent gate in front of GA4 and ad personalization.
 
 ## Brand Commitments
 
-- Working name: "Colon Polyps Guide" (wordmark used in header/footer),
-  domain colon-polyps.com — chosen during initial build, not yet validated
-  with the user as final. Treat as provisional until confirmed.
+- Name: "Colon Polyps Guide" (wordmark used in header/footer), domain
+  colon-polyps.com, live since November 27, 2026.
 - Fully anonymous editorial voice by deliberate choice — no author bylines,
   no invented reviewer persona, no claimed credentials anywhere on the site.
 
 ## Evidence on Hand
 
-- Real sourced photos/illustrations for three of four hubs, each with a
+- A licensed hero image on nearly every article, each with a
   license/attribution record in `public/images/<hub>/ATTRIBUTION.md`
-  (Wikimedia Commons and USDA ARS public-domain/CC-licensed sources). The
-  Product Reviews hub has no sourced image yet — documented as a known gap,
-  not something to fill with a stock or fabricated photo.
+  (Wikimedia Commons and US-government public-domain sources). Two
+  articles (`colonoscopy-prep-vs-cleanse` and `toilet-stools`) have none
+  on purpose, because nothing licensed fit; no stock or fabricated photo
+  fills a gap.
+- A public list of every source the site cites, at `/sources`.
 - No testimonials, case studies, press mentions, or user data exist. Do not
   invent any of these for future pages.
 

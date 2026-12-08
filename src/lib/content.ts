@@ -552,11 +552,28 @@ export function getRelatedArticles(hub: HubSlug, currentSlug: string): Article[]
  * seen for a given URL.
  */
 export function collectCitedSources(articles: Article[]): ArticleSource[] {
-  const byUrl = new Map<string, ArticleSource>();
+  return collectSourcesWithArticles(articles).map(({ source }) => source);
+}
+
+/**
+ * Every cited source, A to Z, with the articles that cite it (in the order
+ * given). Same dedupe rule as `collectCitedSources`: one entry per URL,
+ * under the first label seen.
+ */
+export function collectSourcesWithArticles(
+  articles: Article[]
+): { source: ArticleSource; articles: Article[] }[] {
+  const byUrl = new Map<string, { source: ArticleSource; articles: Article[] }>();
   for (const article of articles) {
     for (const source of article.frontmatter.sources ?? []) {
-      if (!byUrl.has(source.url)) byUrl.set(source.url, source);
+      const entry = byUrl.get(source.url);
+      if (entry) {
+        if (!entry.articles.includes(article)) entry.articles.push(article);
+      } else {
+        byUrl.set(source.url, { source, articles: [article] });
+      }
     }
   }
-  return [...byUrl.values()].sort((a, b) => a.label.localeCompare(b.label));
+  return [...byUrl.values()].sort((a, b) => a.source.label.localeCompare(b.source.label));
 }
+

@@ -11,7 +11,7 @@ function TocList({ entries }: { entries: TocEntry[] }) {
   }));
 
   return (
-    <ul className="space-y-2.5 text-sm">
+    <ul className="space-y-3 text-sm">
       {numbered.map((entry) => (
         <li
           key={entry.id}
@@ -43,7 +43,7 @@ export function TableOfContents({ entries }: { entries: TocEntry[] }) {
       aria-label="On this page"
       className="sticky top-6 hidden max-h-[calc(100vh-3rem)] w-[240px] shrink-0 self-start overflow-y-auto border border-border bg-card p-4 lg:block"
     >
-      <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+      <p className="mb-3 font-mono text-sm font-semibold uppercase tracking-[0.1em] text-muted-foreground">
         On this page
       </p>
       <TocList entries={entries} />
@@ -58,7 +58,7 @@ export function MobileTableOfContents({ entries }: { entries: TocEntry[] }) {
   return (
     <nav aria-label="On this page" className="mb-8 lg:hidden">
       <details className="group border border-border bg-card">
-        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between px-4 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground [&::-webkit-details-marker]:hidden">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between px-4 font-mono text-sm font-semibold uppercase tracking-[0.1em] text-muted-foreground [&::-webkit-details-marker]:hidden">
           On this page
           <span aria-hidden className="text-base transition-transform group-open:rotate-45">
             +

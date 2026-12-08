@@ -27,7 +27,7 @@ function ImageCredit({ frontmatter }: { frontmatter: ArticleFrontmatter }) {
   const linkClass = "underline underline-offset-2 hover:text-foreground";
 
   return (
-    <figcaption className="mt-2 text-xs leading-relaxed text-muted-foreground">
+    <figcaption className="mt-2 text-sm leading-relaxed text-muted-foreground">
       Image:{" "}
       <a href={imageSourceUrl} className={linkClass} rel="noopener">
         {imageAttribution}

@@ -1,4 +1,5 @@
-import { ChevronDown } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import type { ArticleSource } from "@/lib/content";
 
 // The most-cited publishers get a legend row each. Six fills the grid evenly
@@ -37,23 +38,53 @@ function publisherLegend(sources: ArticleSource[]) {
 }
 
 /**
+ * Who the sources are: the most-cited publishers with their counts, and a
+ * sentence for the rest. Used on the home page and on /sources.
+ *
+ * Deliberately not a stat card: plain key/value rows with the count at
+ * text size.
+ */
+export function PublisherLegend({ sources }: { sources: ArticleSource[] }) {
+  const { rows, otherCount } = publisherLegend(sources);
+
+  return (
+    <>
+      <dl className="mt-8 grid gap-x-10 border-b border-border sm:grid-cols-2 lg:grid-cols-3">
+        {rows.map(([publisher, count]) => (
+          <div
+            key={publisher}
+            className="flex items-baseline justify-between gap-4 border-t border-border py-3"
+          >
+            <dt className="text-base leading-snug text-foreground">{publisher}</dt>
+            <dd className="font-mono text-base tabular-nums text-primary">
+              {count}
+              <span className="sr-only"> {count === 1 ? "source" : "sources"}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      {otherCount > 0 ? (
+        <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
+          The other {otherCount} come from medical journals, government agencies and other
+          medical organizations.
+        </p>
+      ) : null}
+    </>
+  );
+}
+
+/**
  * The "we cite real sources" band on the home page: a sentence that holds
- * the count, a legend of who the sources are, and the full list behind a
- * disclosure. All of it is computed from article frontmatter (see
+ * the count, the publisher legend, and a link to the full list on
+ * /sources. All of it is computed from article frontmatter (see
  * collectCitedSources), so it cannot drift from what the articles cite.
  *
- * The full list stays closed until asked for. Open, it is close to a
- * hundred links and stood between a phone reader and every article on the
- * page. A closed <details> is still in the HTML, so search engines read the
- * links, and it opens without JavaScript.
- *
- * Deliberately not a stat card: the total lives in the sentence, and the
- * legend is plain key/value rows with the count at text size.
+ * The full list used to sit here behind a disclosure, which put well over
+ * a hundred outside links on the home page. It now has its own page.
  */
 export function EvidenceBoard({ sources }: { sources: ArticleSource[] }) {
   if (sources.length === 0) return null;
-
-  const { rows, otherCount } = publisherLegend(sources);
 
   return (
     <section className="border-b border-border bg-secondary/30">
@@ -64,54 +95,15 @@ export function EvidenceBoard({ sources }: { sources: ArticleSource[] }) {
           checkable sources.
         </h2>
 
-        <dl className="mt-8 grid gap-x-10 border-b border-border sm:grid-cols-2 lg:grid-cols-3">
-          {rows.map(([publisher, count]) => (
-            <div
-              key={publisher}
-              className="flex items-baseline justify-between gap-4 border-t border-border py-3"
-            >
-              <dt className="text-base leading-snug text-foreground">{publisher}</dt>
-              <dd className="font-mono text-base tabular-nums text-primary">
-                {count}
-                <span className="sr-only"> {count === 1 ? "source" : "sources"}</span>
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <PublisherLegend sources={sources} />
 
-        {otherCount > 0 ? (
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            The other {otherCount} come from medical journals, government agencies and other
-            medical organizations.
-          </p>
-        ) : null}
-
-        <details className="group mt-2">
-          <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 py-3 text-base font-medium text-primary [&::-webkit-details-marker]:hidden">
-            All {sources.length} sources, A to Z
-            <ChevronDown
-              className="size-5 shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none"
-              aria-hidden
-            />
-          </summary>
-          <ul className="gap-x-10 pb-2 sm:columns-2">
-            {sources.map((source) => (
-              <li
-                key={source.url}
-                className="break-inside-avoid py-2.5 text-base leading-normal text-muted-foreground"
-              >
-                <a
-                  href={source.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline decoration-muted-foreground/40 underline-offset-2 transition-colors hover:text-primary hover:decoration-primary"
-                >
-                  {source.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </details>
+        <Link
+          href="/sources"
+          className="mt-2 inline-flex min-h-12 items-center gap-2 py-3 text-base font-medium text-primary hover:underline hover:underline-offset-2"
+        >
+          All {sources.length} sources, A to Z
+          <ArrowRight className="size-5 shrink-0" aria-hidden />
+        </Link>
       </div>
     </section>
   );

@@ -36,6 +36,7 @@ export function GET() {
     "## Optional",
     "",
     `- [About](${SITE_URL}/about): Who publishes the site and how articles are written and sourced.`,
+    `- [Sources](${SITE_URL}/sources): Every source the articles cite, A to Z, with the articles that cite each one.`,
     `- [Medical Disclaimer](${SITE_URL}/medical-disclaimer): The site is educational and does not replace a doctor's advice.`,
     `- [Affiliate Disclosure](${SITE_URL}/affiliate-disclosure): How product links and advertising pay for the site.`,
     `- [Privacy Policy](${SITE_URL}/privacy-policy): What the site collects and how cookies are used.`,

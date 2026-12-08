@@ -82,7 +82,7 @@ export function ComparisonTable({ rows }: { rows: ComparisonRow[] }) {
                   asin={row.asin}
                   offer={row.offer}
                   label={`View on ${resolveAffiliateTarget(row).merchant}`}
-                  className="min-h-11 whitespace-nowrap px-3 py-2 text-xs"
+                  className="min-h-11 whitespace-nowrap px-3 py-2 text-sm"
                 />
               </td>
             </tr>

@@ -24,7 +24,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h3 className="font-heading text-sm font-semibold uppercase tracking-wide text-foreground">Topics</h3>
+            <h2 className="font-heading text-sm font-semibold uppercase tracking-wide text-foreground">Topics</h2>
             <ul className="mt-1">
               {HUBS.map((hub) => (
                 <li key={hub.slug}>
@@ -41,11 +41,16 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h3 className="font-heading text-sm font-semibold uppercase tracking-wide text-foreground">About &amp; Policies</h3>
+            <h2 className="font-heading text-sm font-semibold uppercase tracking-wide text-foreground">About &amp; Policies</h2>
             <ul className="mt-1">
               <li>
                 <Link href="/about" className="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-primary">
                   About This Site
+                </Link>
+              </li>
+              <li>
+                <Link href="/sources" className="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-primary">
+                  Sources
                 </Link>
               </li>
               <li>
@@ -72,7 +77,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h3 className="font-heading text-sm font-semibold uppercase tracking-wide text-foreground">Privacy</h3>
+            <h2 className="font-heading text-sm font-semibold uppercase tracking-wide text-foreground">Privacy</h2>
             <ul className="mt-1">
               <li>
                 <CookiePreferencesLink />

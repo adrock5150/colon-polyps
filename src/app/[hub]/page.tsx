@@ -12,6 +12,7 @@ import { HUBS, getHub } from "@/lib/hubs";
 import { arrangeArticles, listArticles } from "@/lib/content";
 import { HubHero } from "@/components/hub-hero";
 import { ArticleIndex } from "@/components/article-index";
+import { HubGuide } from "@/components/hub-guide";
 
 type Params = { hub: string };
 
@@ -34,7 +35,7 @@ export async function generateMetadata({
   const url = `${SITE_URL}/${hub.slug}`;
 
   return {
-    title: pageTitle(hub.title),
+    title: pageTitle(hub.seoTitle),
     description: hub.dek,
     alternates: {
       canonical: url,
@@ -72,6 +73,7 @@ export default async function HubPage({ params }: { params: Promise<Params> }) {
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="max-w-3xl">
           <p className="max-w-measure text-lg leading-8 text-foreground/90">{hub.intro}</p>
+          <HubGuide hub={hub} />
           {articles.length === 0 ? (
             <p className="mt-8 text-muted-foreground">
               Articles for this topic are on the way. Check back soon.
