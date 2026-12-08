@@ -4,7 +4,7 @@ export type HubSlug =
   | "screening-diagnostics"
   | "colon-cleansing"
   | "diet-prevention"
-  | "product-reviews";
+  | "product-comparisons";
 
 export type Hub = {
   slug: HubSlug;
@@ -56,7 +56,12 @@ export const HUBS: Hub[] = [
     dek: "Colonoscopy, stool tests, and other screening options: what to expect and how often to get checked.",
     intro:
       "These pages cover when screening starts, how colonoscopy, stool tests and sigmoidoscopy compare, how to get ready for a colonoscopy, and how to read the results afterwards.",
-    startHere: ["when-to-start-screening", "fit-test-vs-colonoscopy", "colonoscopy-what-to-expect"],
+    startHere: [
+      "when-to-start-screening",
+      "fit-test-vs-colonoscopy",
+      "colonoscopy-what-to-expect",
+      "how-to-prepare-for-colonoscopy",
+    ],
   },
   {
     slug: "colon-cleansing",
@@ -83,14 +88,14 @@ export const HUBS: Hub[] = [
     ],
   },
   {
-    slug: "product-reviews",
+    slug: "product-comparisons",
     chartNumber: 6,
-    navLabel: "Product Reviews",
-    title: "Product Reviews",
+    navLabel: "Product Comparisons",
+    title: "Product Comparisons",
     dek: "How fiber supplements, laxatives, and other products readers ask about compare, based on their labels and the published evidence.",
     intro:
       "These pages compare fiber supplements, laxatives, probiotics, calcium and vitamin D supplements, and toilet stools. The comparisons come from product labels and published research. We did not test any of the products.",
-    startHere: ["best-fiber-supplements", "best-stool-softeners"],
+    startHere: ["fiber-supplements", "stool-softeners"],
   },
 ];
 

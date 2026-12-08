@@ -1,4 +1,4 @@
-# Image attributions: product-reviews
+# Image attributions: product-comparisons
 
 One entry per hero image in this folder. Each article shows its image's
 credit, license and "Resized and reframed from the original" under the
@@ -6,9 +6,9 @@ image, from the article's `imageAttribution`, `imageLicense` and
 `imageSourceUrl` frontmatter. Keep that caption: the CC BY and CC BY-SA
 licenses require it.
 
-## best-calcium-supplements.webp
+## calcium-supplements.webp
 
-- **Used on:** `/product-reviews/best-calcium-supplements`
+- **Used on:** `/product-comparisons/calcium-supplements`
 - **Source page:** [File:500 mg calcium supplements with vitamin D.jpg](https://commons.wikimedia.org/wiki/File:500_mg_calcium_supplements_with_vitamin_D.jpg) on Wikimedia Commons
 - **Author:** Ragesoss
 - **Credit shown on the page:** Ragesoss
@@ -16,9 +16,9 @@ licenses require it.
 - **Downloaded:** https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/500_mg_calcium_supplements_with_vitamin_D.jpg/1920px-500_mg_calcium_supplements_with_vitamin_D.jpg
 - **Changes:** Wikimedia Commons' 1920 px wide copy of the 3185 x 2122 original, cropped to 2:1 around the centre, resized to 1600 x 800 and converted to WebP (32 KB). Nothing else was changed.
 
-## best-fiber-supplements.webp
+## fiber-supplements.webp
 
-- **Used on:** `/product-reviews/best-fiber-supplements`
+- **Used on:** `/product-comparisons/fiber-supplements`
 - **Source page:** [File:Psyllium Husk.jpg](https://commons.wikimedia.org/wiki/File:Psyllium_Husk.jpg) on Wikimedia Commons
 - **Author:** Oliwier Brzezinski
 - **Credit shown on the page:** Oliwier Brzezinski
@@ -26,9 +26,9 @@ licenses require it.
 - **Downloaded:** https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Psyllium_Husk.jpg/1920px-Psyllium_Husk.jpg
 - **Changes:** Wikimedia Commons' 1920 px wide copy of the 3912 x 2837 original, cropped to 2:1 around the centre, resized to 1600 x 800 and converted to WebP (142 KB). Nothing else was changed.
 
-## best-probiotics-colon-health.webp
+## probiotics-colon-health.webp
 
-- **Used on:** `/product-reviews/best-probiotics-colon-health`
+- **Used on:** `/product-comparisons/probiotics-colon-health`
 - **Source page:** [File:Lactobacillus acidophilus SEM.jpg](https://commons.wikimedia.org/wiki/File:Lactobacillus_acidophilus_SEM.jpg) on Wikimedia Commons
 - **Author:** Mogana Das Murtey and Patchamuthu Ramasamy
 - **Credit shown on the page:** Mogana Das Murtey and Patchamuthu Ramasamy
@@ -36,9 +36,9 @@ licenses require it.
 - **Downloaded:** https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Lactobacillus_acidophilus_SEM.jpg/1920px-Lactobacillus_acidophilus_SEM.jpg
 - **Changes:** Wikimedia Commons' 1920 px wide copy of the 2276 x 1508 original, cropped to 2:1 around the centre, resized to 1600 x 800 and converted to WebP (41 KB). Nothing else was changed.
 
-## best-psyllium-supplements.webp
+## psyllium-supplements.webp
 
-- **Used on:** `/product-reviews/best-psyllium-supplements`
+- **Used on:** `/product-comparisons/psyllium-supplements`
 - **Source page:** [File:Psyllium seed husks.JPG](https://commons.wikimedia.org/wiki/File:Psyllium_seed_husks.JPG) on Wikimedia Commons
 - **Author:** Bastique (Cary Bass)
 - **Credit shown on the page:** Bastique (Cary Bass)
@@ -46,9 +46,9 @@ licenses require it.
 - **Downloaded:** https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Psyllium_seed_husks.JPG/1920px-Psyllium_seed_husks.JPG
 - **Changes:** Wikimedia Commons' 1920 px wide copy of the 4320 x 2432 original, cropped to 2:1 around the centre, resized to 1600 x 800 and converted to WebP (70 KB). Nothing else was changed.
 
-## best-stool-softeners.webp
+## stool-softeners.webp
 
-- **Used on:** `/product-reviews/best-stool-softeners`
+- **Used on:** `/product-comparisons/stool-softeners`
 - **Source page:** [File:Polyethylene glycol 4000.jpg](https://commons.wikimedia.org/wiki/File:Polyethylene_glycol_4000.jpg) on Wikimedia Commons
 - **Author:** Anypodetos
 - **Credit shown on the page:** Anypodetos
@@ -56,13 +56,13 @@ licenses require it.
 - **Downloaded:** https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Polyethylene_glycol_4000.jpg/1920px-Polyethylene_glycol_4000.jpg
 - **Changes:** Wikimedia Commons' 1920 px wide copy of the 4272 x 2848 original, cropped to 2:1 around the centre, resized to 1600 x 800 and converted to WebP (58 KB). Nothing else was changed.
 
-## No image: best-toilet-stools
+## No image: toilet-stools
 
-`/product-reviews/best-toilet-stools` has no hero image on purpose: no licensed image was found that fits it.
+`/product-comparisons/toilet-stools` has no hero image on purpose: no licensed image was found that fits it.
 
-## best-vitamin-d-supplements.webp
+## vitamin-d-supplements.webp
 
-- **Used on:** `/product-reviews/best-vitamin-d-supplements`
+- **Used on:** `/product-comparisons/vitamin-d-supplements`
 - **Source page:** [File:Vitamin D pills.jpg](https://commons.wikimedia.org/wiki/File:Vitamin_D_pills.jpg) on Wikimedia Commons
 - **Author:** Mx. Granger
 - **Credit shown on the page:** Mx. Granger

@@ -58,7 +58,12 @@ export function standalonePageMetadata(page: {
     title: page.title,
     description: page.description,
     alternates: { canonical: url },
-    openGraph: openGraphFor({ title: page.title, description: page.description, url }),
+    openGraph: {
+      ...openGraphFor({ title: page.title, description: page.description, url }),
+      // Setting `openGraph` here replaces the root layout's, which drops the
+      // site's share card; name it again.
+      images: [{ url: `${SITE_URL}/opengraph-image`, width: 1200, height: 630 }],
+    },
   };
 }
 
@@ -67,14 +72,14 @@ export function articleUrl(article: Article): string {
 }
 
 /**
- * An article's "updated" date as a full timestamp, for search engines.
+ * An article's published or updated date as a full timestamp, for search engines.
  * Google's Rich Results Test flags a bare date ("2026-11-26") as an invalid
  * `dateModified`: it wants a time and a time zone as well. Only the day is
  * recorded, so this gives noon UTC, which falls on that same calendar day
  * anywhere from Hawaii to Japan.
  */
-export function updatedAtTimestamp(updatedAt: string): string {
-  return `${updatedAt}T12:00:00+00:00`;
+export function dayTimestamp(day: string): string {
+  return `${day}T12:00:00+00:00`;
 }
 
 /** Short reference to the site's own Organization entry, defined in `siteJsonLd`. */
@@ -146,7 +151,7 @@ export function articleJsonLd(article: Article) {
     // Product pages compare products from their labels. They are not medical
     // pages, and they are not reviews: nothing was tested, so they must never
     // be marked up as `Review` or carry a rating.
-    "@type": article.hub === "product-reviews" ? "Article" : "MedicalWebPage",
+    "@type": article.hub === "product-comparisons" ? "Article" : "MedicalWebPage",
     "@id": url,
     url,
     mainEntityOfPage: url,
@@ -154,10 +159,10 @@ export function articleJsonLd(article: Article) {
     name: frontmatter.title,
     description: frontmatter.dek,
     inLanguage: "en-US",
-    // Only the date of the last update is recorded for each article. There
-    // is no `datePublished` because the original dates were not kept; do not
-    // invent one.
-    dateModified: updatedAtTimestamp(frontmatter.updatedAt),
+    // Articles that were live at launch carry the launch day, 2026-11-27, as
+    // their published date; the day each one was first written was not kept.
+    datePublished: dayTimestamp(frontmatter.publishedAt),
+    dateModified: dayTimestamp(frontmatter.updatedAt),
     // The hero photo with its credit and license, then the share card. A
     // page without a photo has the share card only.
     image: frontmatter.heroImage

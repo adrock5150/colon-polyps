@@ -7,7 +7,7 @@ import {
   getRelatedArticles,
 } from "@/lib/content";
 import { getHub } from "@/lib/hubs";
-import { TableOfContents } from "@/components/table-of-contents";
+import { MobileTableOfContents, TableOfContents } from "@/components/table-of-contents";
 import { DisclaimerCallout } from "@/components/disclaimer-callout";
 import { RelatedArticles } from "@/components/related-articles";
 import { ChartBadge } from "@/components/chart-badge";
@@ -43,7 +43,17 @@ function ImageCredit({ frontmatter }: { frontmatter: ArticleFrontmatter }) {
 
 export function ArticleLayout({ article, children }: { article: Article; children: ReactNode }) {
   const hub = getHub(article.hub);
-  const toc = extractToc(article.content);
+  // The article's own headings, then the FAQ and sources that follow them.
+  // Every FAQ section comes after the article's last heading.
+  const toc = [
+    ...extractToc(article.content),
+    ...(article.content.includes("<FaqSection")
+      ? [{ id: "frequently-asked-questions", text: "Frequently asked questions", depth: 2 as const }]
+      : []),
+    ...(article.frontmatter.sources?.length
+      ? [{ id: "sources", text: "Sources", depth: 2 as const }]
+      : []),
+  ];
   const { frontmatter } = article;
 
   return (
@@ -87,6 +97,8 @@ export function ArticleLayout({ article, children }: { article: Article; childre
 
       <div className="mt-10 flex gap-12">
         <div className="min-w-0 flex-1">
+          <MobileTableOfContents entries={toc} />
+
           <DisclaimerCallout>
             This article is for general information only and is not medical
             advice. See our{" "}
@@ -99,7 +111,7 @@ export function ArticleLayout({ article, children }: { article: Article; childre
           <div className="prose-content">{children}</div>
 
           {frontmatter.sources && frontmatter.sources.length > 0 ? (
-            <section className="mt-12 border-t-2 border-primary pt-6">
+            <section id="sources" className="mt-12 scroll-mt-6 border-t-2 border-primary pt-6">
               <h2 className="font-heading text-lg font-bold uppercase text-foreground">Sources</h2>
               <ul className="mt-4 max-w-measure space-y-3 text-base leading-relaxed text-muted-foreground">
                 {frontmatter.sources.map((source, i) => (

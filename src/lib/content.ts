@@ -36,6 +36,11 @@ export type ArticleFrontmatter = {
   /** One of the keys of `IMAGE_LICENSES`, read from the source page. */
   imageLicense?: string;
   sources?: ArticleSource[];
+  /**
+   * The first day the article was online: "2026-11-27", the launch day, for
+   * every article that was live then; a later article's own first day.
+   */
+  publishedAt: string;
   updatedAt: string;
   draft?: boolean;
 };
@@ -176,10 +181,17 @@ function validateArticle(file: string, data: Record<string, unknown>, content: s
 
   // An unquoted YAML date is parsed into a Date object, which would then
   // print with a time attached. Require the quoted "YYYY-MM-DD" form.
-  if (typeof data.updatedAt !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(data.updatedAt)) {
-    fail('`updatedAt` must be a quoted date such as "2026-11-26".');
-  } else if (Number.isNaN(new Date(data.updatedAt).getTime())) {
-    fail(`\`updatedAt\` is not a real date: ${data.updatedAt}`);
+  for (const field of ["publishedAt", "updatedAt"]) {
+    const value = data[field];
+    if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+      fail(`\`${field}\` must be a quoted date such as "2026-11-26".`);
+    } else if (Number.isNaN(new Date(value).getTime())) {
+      fail(`\`${field}\` is not a real date: ${value}`);
+    }
+  }
+  // Both are "YYYY-MM-DD" here, so they compare correctly as text.
+  if ((data.publishedAt as string) > (data.updatedAt as string)) {
+    fail(`\`publishedAt\` (${data.publishedAt}) is after \`updatedAt\` (${data.updatedAt}).`);
   }
 
   if (data.draft !== undefined && typeof data.draft !== "boolean") {
@@ -440,24 +452,97 @@ function buildRelatedIndex(): Map<string, Article[]> {
       scored.filter((entry) => entry.score > 0).map((entry) => entry.other)
     );
   });
-  return index;
+  return pickRelated(articles, index, keyOf);
+}
+
+/** How many related articles each page shows. */
+const RELATED_COUNT = 3;
+
+/**
+ * Turns each article's full ranking into the few shown under it, with two
+ * rules on top of the ranking:
+ *
+ * - At least one comes from the article's own hub, so a reader can stay
+ *   in the topic they came for.
+ * - Every article is shown under at least one other. Without this, a few
+ *   articles whose vocabulary is close to a bigger neighbour's were never
+ *   picked anywhere. Each such article takes the last place under the page
+ *   that ranks it highest, as long as that does not leave another article
+ *   unpicked or remove the only same-hub pick.
+ */
+function pickRelated(
+  articles: Article[],
+  ranked: Map<string, Article[]>,
+  keyOf: (article: Article) => string
+): Map<string, Article[]> {
+  const picks = new Map<string, Article[]>();
+  for (const article of articles) {
+    const ranking = ranked.get(keyOf(article)) ?? [];
+    const chosen = ranking.slice(0, RELATED_COUNT);
+    if (chosen.length === RELATED_COUNT && !chosen.some((other) => other.hub === article.hub)) {
+      const sameHub = ranking.find((other) => other.hub === article.hub);
+      if (sameHub) chosen[RELATED_COUNT - 1] = sameHub;
+    }
+    picks.set(keyOf(article), chosen);
+  }
+
+  const timesShown = new Map<string, number>();
+  for (const chosen of picks.values()) {
+    for (const other of chosen) timesShown.set(keyOf(other), (timesShown.get(keyOf(other)) ?? 0) + 1);
+  }
+
+  const unpicked = articles
+    .filter((article) => !timesShown.get(keyOf(article)))
+    .sort((x, y) => keyOf(x).localeCompare(keyOf(y)));
+  for (const orphan of unpicked) {
+    const hosts = articles
+      .filter((host) => host !== orphan)
+      .map((host) => ({
+        host,
+        rank: (ranked.get(keyOf(host)) ?? []).findIndex((other) => keyOf(other) === keyOf(orphan)),
+      }))
+      .filter(({ rank }) => rank >= 0)
+      .sort((x, y) => x.rank - y.rank || keyOf(x.host).localeCompare(keyOf(y.host)));
+
+    for (const { host } of hosts) {
+      const chosen = picks.get(keyOf(host)) ?? [];
+      if (chosen.length < RELATED_COUNT) {
+        chosen.push(orphan);
+      } else {
+        const last = chosen[RELATED_COUNT - 1];
+        if ((timesShown.get(keyOf(last)) ?? 0) < 2) continue;
+        const sameHubLeft = chosen
+          .slice(0, RELATED_COUNT - 1)
+          .some((other) => other.hub === host.hub);
+        if (!sameHubLeft && orphan.hub !== host.hub) continue;
+        timesShown.set(keyOf(last), (timesShown.get(keyOf(last)) ?? 0) - 1);
+        chosen[RELATED_COUNT - 1] = orphan;
+      }
+      picks.set(keyOf(host), chosen);
+      timesShown.set(keyOf(orphan), 1);
+      break;
+    }
+  }
+  return picks;
 }
 
 let relatedIndex: Map<string, Article[]> | null = null;
 
 /**
  * The articles closest in subject to the given one, from any hub, ranked by
- * how much distinctive vocabulary they share. (This used to return the three
- * most recently updated articles in the same hub, which showed the same
- * three everywhere and never surfaced more than half the site.)
+ * how much distinctive vocabulary they share, with at least one from the
+ * same hub and every article shown somewhere (see `pickRelated`). (This
+ * used to return the three most recently updated articles in the same hub,
+ * which showed the same three everywhere and never surfaced more than half
+ * the site.)
  */
-export function getRelatedArticles(hub: HubSlug, currentSlug: string, limit = 3): Article[] {
+export function getRelatedArticles(hub: HubSlug, currentSlug: string): Article[] {
   // Rebuilt on every call in development so edits to content show up; built
   // once for a production build.
   if (!relatedIndex || process.env.NODE_ENV !== "production") {
     relatedIndex = buildRelatedIndex();
   }
-  return (relatedIndex.get(`${hub}/${currentSlug}`) ?? []).slice(0, limit);
+  return relatedIndex.get(`${hub}/${currentSlug}`) ?? [];
 }
 
 /**

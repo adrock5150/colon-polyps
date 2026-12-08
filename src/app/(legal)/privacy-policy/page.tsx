@@ -9,7 +9,7 @@ export const metadata = standalonePageMetadata({
 
 export default function PrivacyPolicyPage() {
   return (
-    <LegalPage title="Privacy Policy" updatedAt="November 28, 2026">
+    <LegalPage title="Privacy Policy" updatedAt="December 8, 2026">
       <p>
         This Privacy Policy explains what information Colon Polyps Guide
         (&ldquo;the Site,&rdquo; &ldquo;we,&rdquo; &ldquo;us&rdquo;) collects when you visit, and how that
@@ -59,9 +59,9 @@ export default function PrivacyPolicyPage() {
 
       <h2>Third parties</h2>
       <p>
-        We share data with the service providers named above (Google
-        Analytics, Vercel, Sovrn Ad Exchange, Amazon Associates, impact.com)
-        to operate analytics, advertising, and affiliate tracking. When you
+        We share data with these service providers (Google Analytics,
+        Vercel, Sovrn Ad Exchange, Amazon Associates, and the affiliate
+        networks impact.com and CJ, also called Commission Junction) to operate analytics, advertising, and affiliate tracking. When you
         follow an affiliate link, the store it goes to (such as Amazon) and
         the affiliate network that tracks the link (such as impact.com) may
         set their own cookies under their own privacy policies.

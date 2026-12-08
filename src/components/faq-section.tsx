@@ -27,7 +27,7 @@ export function FaqSection({ items }: { items: FaqItem[] }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
-      <section className="mt-12 border-t-2 border-primary pt-8">
+      <section id="frequently-asked-questions" className="mt-12 scroll-mt-6 border-t-2 border-primary pt-8">
         <h2 className="font-heading text-xl font-bold uppercase text-foreground">
           Frequently asked questions
         </h2>

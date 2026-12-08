@@ -14,8 +14,8 @@ import {
   breadcrumbJsonLd,
   openGraphFor,
   pageTitle,
+  dayTimestamp,
   serializeJsonLd,
-  updatedAtTimestamp,
 } from "@/lib/seo";
 
 type Params = { hub: string; slug: string };
@@ -56,7 +56,7 @@ export async function generateMetadata({
   if (!article) return {};
 
   const url = articleUrl(article);
-  const { title, seoTitle, dek, updatedAt } = article.frontmatter;
+  const { title, seoTitle, dek, publishedAt, updatedAt } = article.frontmatter;
 
   return {
     title: pageTitle(seoTitle ?? title),
@@ -67,7 +67,8 @@ export async function generateMetadata({
     openGraph: {
       ...openGraphFor({ title, description: dek, url }),
       type: "article",
-      modifiedTime: updatedAtTimestamp(updatedAt),
+      publishedTime: dayTimestamp(publishedAt),
+      modifiedTime: dayTimestamp(updatedAt),
       // The share image always comes from `opengraph-image.tsx` next to this
       // file, with or without a hero photo: a file-based image overrides any
       // `images` set here.

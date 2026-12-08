@@ -92,7 +92,8 @@ function changedUrls(from, to) {
     const after = isPublished(to, path);
     if (before || after) {
       add(`${SITE}/${hub}/${slug}`, after);
-      add(`${SITE}/${hub}`, true);
+      // A hub that was renamed away redirects, so it is not expected to be live.
+      add(`${SITE}/${hub}`, hubSlugs.includes(hub));
       add(`${SITE}/`, true);
     }
     return true;

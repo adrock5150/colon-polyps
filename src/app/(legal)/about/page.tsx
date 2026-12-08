@@ -11,7 +11,7 @@ export const metadata = standalonePageMetadata({
 
 export default function AboutPage() {
   return (
-    <LegalPage title="About This Site" updatedAt="November 26, 2026">
+    <LegalPage title="About This Site" updatedAt="December 8, 2026">
       <p>
         Colon Polyps Guide explains colon polyps, colorectal cancer
         screening, colon cleansing, and diet in plain language. It is an
@@ -55,6 +55,32 @@ export default function AboutPage() {
         We do not cite other blogs. Where the evidence is weak or mixed, we
         say so instead of picking a side. Each article shows the date it was
         last updated.
+      </p>
+
+      <h2>How we check facts</h2>
+      <p>
+        Before an article is published, and again whenever an edit adds or
+        changes a medical claim:
+      </p>
+      <ul>
+        <li>
+          Each claim that can be checked is listed and checked against its
+          source, looking for evidence on both sides.
+        </li>
+        <li>
+          Claims that rest on a study are checked against the study&apos;s
+          record on PubMed, the National Library of Medicine&apos;s index of
+          medical research, to confirm that it says what the sentence says.
+        </li>
+        <li>
+          Pages from health agencies and organizations are read directly,
+          not through summaries.
+        </li>
+      </ul>
+      <p>
+        When a check finds a claim the sources do not support, the claim is
+        corrected or removed. The checks are done by the publisher with the
+        help of AI research tools, not by a clinician.
       </p>
 
       <h2>Product pages</h2>

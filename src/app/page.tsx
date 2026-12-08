@@ -84,31 +84,22 @@ export default function Home() {
 
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <div className="flex items-center justify-between">
-          <h2 className="font-heading text-2xl font-bold uppercase text-foreground">High-priority guides</h2>
+          <h2 className="font-heading text-2xl font-bold uppercase text-foreground">Start here</h2>
         </div>
         <p className="mt-3 max-w-2xl text-muted-foreground">
-          The questions and comparisons most people search for first.
+          The questions most people have first: what a polyp is, when to get
+          screened, and what the tests involve.
         </p>
         <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <FeaturedCard
-            href="/product-reviews/best-fiber-supplements"
-            title="Choosing a Fiber Supplement"
-            description="How to choose a fiber supplement for regularity and what to look for on the label."
+            href="/colon-polyps/what-is-a-colon-polyp"
+            title="What Is a Colon Polyp?"
+            description="How polyps form, which types matter most, and what happens after one is found."
           />
           <FeaturedCard
-            href="/product-reviews/best-probiotics-colon-health"
-            title="Probiotics: What the Evidence Supports"
-            description="What guidelines say probiotics can and cannot do, and how well-known products differ."
-          />
-          <FeaturedCard
-            href="/colon-cleansing/do-colon-cleanses-work"
-            title="Do Colon Cleanses Work?"
-            description="What cleanse kits and detox teas actually do, what the research says, and safer alternatives."
-          />
-          <FeaturedCard
-            href="/colon-cleansing/colon-hydrotherapy-risks"
-            title="Colon Hydrotherapy Risks"
-            description="Possible harms of colonic irrigation and when to avoid it entirely."
+            href="/colon-polyps/colon-polyp-symptoms"
+            title="Colon Polyp Symptoms"
+            description="Why most polyps cause no symptoms, and which signs mean you should see a doctor."
           />
           <FeaturedCard
             href="/screening-diagnostics/when-to-start-screening"
@@ -119,6 +110,16 @@ export default function Home() {
             href="/screening-diagnostics/fit-test-vs-colonoscopy"
             title="FIT Test vs. Colonoscopy"
             description="How stool-based screening compares to colonoscopy and what a positive FIT means."
+          />
+          <FeaturedCard
+            href="/screening-diagnostics/how-to-prepare-for-colonoscopy"
+            title="How to Prepare for a Colonoscopy"
+            description="What to eat and drink in the days before, how the bowel prep works, and how the common preps compare."
+          />
+          <FeaturedCard
+            href="/colon-cleansing/do-colon-cleanses-work"
+            title="Do Colon Cleanses Work?"
+            description="What cleanse kits and detox teas actually do, what the research says, and safer alternatives."
           />
         </div>
       </section>

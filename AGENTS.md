@@ -32,11 +32,13 @@ can do).
 ## Adding a new article
 
 1. Pick the right hub folder under `content/`: `colon-polyps/`,
-   `colon-cleansing/`, `diet-prevention/`, or `product-reviews/`.
+   `colon-cleansing/`, `diet-prevention/`, or `product-comparisons/`.
 2. Add a new `<slug>.mdx` file. Frontmatter fields (see
    `src/lib/content.ts` for the full type):
-   - `title`, `dek` (one-sentence subhead), `updatedAt` (ISO date, in
-     quotes: `"2026-11-26"`)
+   - `title`, `dek` (one-sentence subhead), `publishedAt` and `updatedAt`
+     (ISO dates, in quotes: `"2026-11-26"`). `publishedAt` is the first day
+     the article is online: set it when the article leaves draft and never
+     change it. Articles live at launch carry `"2026-11-27"`.
    - `seoTitle` (optional): a shorter title for the browser tab and search
      results, for a `title` over about 60 characters. The page heading
      still shows `title`.
@@ -51,7 +53,7 @@ can do).
 
    Every article is checked when it loads (`validateArticle` in
    `src/lib/content.ts`). A missing `title` or `dek`, an unquoted or
-   malformed `updatedAt`, a source without an `https://` url, or leftover
+   malformed date, a `publishedAt` after `updatedAt`, a source without an `https://` url, or leftover
    text such as "TODO" or "placeholder" stops the build and names the file.
 3. Write the body as MDX. Available custom components (see
    `src/components/article-mdx-components.tsx`):
@@ -158,7 +160,7 @@ before the site goes live with real traffic.
 ## Images
 
 Each article has its own hero image, or deliberately none
-(`colonoscopy-prep-vs-cleanse` and `best-toilet-stools`, where nothing
+(`colonoscopy-prep-vs-cleanse` and `toilet-stools`, where nothing
 licensed fit). `SHOW_HERO_IMAGES` in `src/lib/content.ts` turns them all
 off at once if ever needed.
 

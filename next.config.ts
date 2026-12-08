@@ -27,6 +27,17 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      // Hero images keep their file name when replaced, so they are cached
+      // for a week rather than forever; a replaced photo shows within days.
+      {
+        source: "/images/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=604800, stale-while-revalidate=86400",
+          },
+        ],
+      },
     ];
   },
   async redirects() {
@@ -41,6 +52,24 @@ const nextConfig: NextConfig = {
       ["/diet-prevention/hydration-bowel-regularity", "/colon-cleansing/natural-ways-to-stay-regular"],
       ["/screening-diagnostics/colonoscopy-prep-options", "/screening-diagnostics/how-to-prepare-for-colonoscopy"],
     ];
+    // The "Product Reviews" hub became "Product Comparisons" on 2026-12-08,
+    // and its pages lost the "best-" in their addresses.
+    const productPages = [
+      "calcium-supplements",
+      "fiber-supplements",
+      "probiotics-colon-health",
+      "psyllium-supplements",
+      "stool-softeners",
+      "toilet-stools",
+      "vitamin-d-supplements",
+    ];
+    const renamed: [string, string][] = [
+      ["/product-reviews", "/product-comparisons"],
+      ...productPages.map((slug): [string, string] => [
+        `/product-reviews/best-${slug}`,
+        `/product-comparisons/${slug}`,
+      ]),
+    ];
     return [
       // The project's own Vercel address serves the same site; send it to the
       // real domain so only one copy can be indexed. Preview and branch
@@ -51,7 +80,7 @@ const nextConfig: NextConfig = {
         destination: "https://colon-polyps.com/:path*",
         permanent: true,
       },
-      ...merged.map(([source, destination]) => ({ source, destination, permanent: true })),
+      ...[...merged, ...renamed].map(([source, destination]) => ({ source, destination, permanent: true })),
     ];
   },
 };

@@ -19,7 +19,7 @@ Playwright is not a dependency; point `PLAYWRIGHT_MODULE_ROOT` at an npx cache
 that holds it. In Git Bash, from this folder:
 
     export PLAYWRIGHT_MODULE_ROOT="$LOCALAPPDATA/npm-cache/_npx/705bc6b22212b352/node_modules/"
-    node capture.mjs img "home=https://colon-polyps.com/" "table=https://colon-polyps.com/product-reviews/best-fiber-supplements#div.my-8:has(table)"
+    node capture.mjs img "home=https://colon-polyps.com/" "table=https://colon-polyps.com/product-comparisons/fiber-supplements#div.my-8:has(table)"
     node render.mjs "$(cygpath -w "$PWD/kit.html")" ColonPolypsGuide-Media-Kit-2026-11.pdf
 
 `render.mjs` prints "no overflow" when every page fits above its footer.
