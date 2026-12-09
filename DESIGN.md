@@ -73,7 +73,8 @@ Tailwind's `@theme inline` mapping.
   callouts, table cells, card summaries) is 16px; 14px is for the footer,
   labels and the table of contents only. Headings wrap balanced
   (`text-wrap: balance` in `globals.css`), so none leaves a single word on
-  its last line.
+  its last line. The row headings of a table (the product names in
+  `ComparisonTable`) wrap the same way.
 
 ## Signature motifs
 
