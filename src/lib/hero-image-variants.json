@@ -310,6 +310,14 @@
       1200
     ]
   },
+  "/images/screening-diagnostics/cologuard.webp": {
+    "sha1": "455fcfa609416a32143c70adb2509557dfd1ee9f",
+    "width": 1600,
+    "variants": [
+      800,
+      1200
+    ]
+  },
   "/images/screening-diagnostics/colonoscopy-what-to-expect.webp": {
     "sha1": "bb36e99098b631d4560834bd84cac256f0b4c092",
     "width": 1444,
@@ -352,6 +360,14 @@
   },
   "/images/screening-diagnostics/understanding-colonoscopy-results.webp": {
     "sha1": "532d1c596dbd317a54efe90a4bbb6d4334b18936",
+    "width": 1600,
+    "variants": [
+      800,
+      1200
+    ]
+  },
+  "/images/screening-diagnostics/what-to-eat-before-colonoscopy.webp": {
+    "sha1": "04db1c9ec8d15b9bc878380b4827abb97001871c",
     "width": 1600,
     "variants": [
       800,

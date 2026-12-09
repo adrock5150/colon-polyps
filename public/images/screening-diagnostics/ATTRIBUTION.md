@@ -6,6 +6,16 @@ image, from the article's `imageAttribution`, `imageLicense` and
 `imageSourceUrl` frontmatter. Keep that caption: the CC BY and CC BY-SA
 licenses require it.
 
+## cologuard.webp
+
+- **Used on:** `/screening-diagnostics/cologuard`
+- **Source page:** [File:Exact Sciences Lab, Madison WI.jpg](https://commons.wikimedia.org/wiki/File:Exact_Sciences_Lab,_Madison_WI.jpg) on Wikimedia Commons
+- **Author:** Gnesener1900
+- **Credit shown on the page:** Gnesener1900
+- **License:** CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+- **Downloaded:** https://upload.wikimedia.org/wikipedia/commons/7/71/Exact_Sciences_Lab%2C_Madison_WI.jpg
+- **Changes:** The 1600 x 938 original, cropped to 1600 x 800 by trimming sky from the top and lawn from the bottom, and converted to WebP (156 KB). Nothing else was changed.
+
 ## colonoscopy-what-to-expect.webp
 
 - **Used on:** `/screening-diagnostics/colonoscopy-what-to-expect`
@@ -66,6 +76,16 @@ licenses require it.
 - **Downloaded:** https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Doctor_consults_with_patient_%287%29.jpg/1920px-Doctor_consults_with_patient_%287%29.jpg
 - **Changes:** Wikimedia Commons' 1920 px wide copy of the 2700 x 1800 original, cropped to 2:1 a little above the centre to keep both faces, resized to 1600 x 800 and converted to WebP (207 KB). Nothing else was changed.
 - **Replaced:** Until 27 November 2026 this file was made from [File:Doctor consults with patient (8).jpg](https://commons.wikimedia.org/wiki/File:Doctor_consults_with_patient_(8).jpg), which shows X-ray films on a light box; a colonoscopy uses no X-rays.
+
+## what-to-eat-before-colonoscopy.webp
+
+- **Used on:** `/screening-diagnostics/what-to-eat-before-colonoscopy`
+- **Source page:** [File:Bowl of white rice 01.jpg](https://commons.wikimedia.org/wiki/File:Bowl_of_white_rice_01.jpg) on Wikimedia Commons
+- **Author:** Douglas Perkins
+- **Credit shown on the page:** Douglas Perkins
+- **License:** CC0, https://creativecommons.org/publicdomain/zero/1.0/
+- **Downloaded:** https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Bowl_of_white_rice_01.jpg/1920px-Bowl_of_white_rice_01.jpg
+- **Changes:** Wikimedia Commons' 1920 px wide copy of the 3544 x 3000 original, cropped to 2:1 around the centre, resized to 1600 x 800 and converted to WebP (31 KB). Nothing else was changed.
 
 ## when-to-start-screening.webp
 
