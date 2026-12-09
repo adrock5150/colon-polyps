@@ -16,6 +16,16 @@ licenses require it.
 - **Downloaded:** https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/500_mg_calcium_supplements_with_vitamin_D.jpg/1920px-500_mg_calcium_supplements_with_vitamin_D.jpg
 - **Changes:** Wikimedia Commons' 1920 px wide copy of the 3185 x 2122 original, cropped to 2:1 around the centre, resized to 1600 x 800 and converted to WebP (32 KB). Nothing else was changed.
 
+## colonoscopy-prep-supplies.webp
+
+- **Used on:** `/product-comparisons/colonoscopy-prep-supplies`
+- **Source page:** [File:EmiMa-068.jpg](https://commons.wikimedia.org/wiki/File:EmiMa-068.jpg) on Wikimedia Commons
+- **Author:** Emanuel Jöbstl und Martin Thoma
+- **Credit shown on the page:** Emanuel Jöbstl and Martin Thoma
+- **License:** CC0, https://creativecommons.org/publicdomain/zero/1.0/
+- **Downloaded:** https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/EmiMa-068.jpg/1920px-EmiMa-068.jpg
+- **Changes:** Wikimedia Commons' 1920 px wide copy of the 4725 x 3150 original, cropped to 2:1 keeping the lower part of the frame, resized to 1600 x 800 and converted to WebP (29 KB). Nothing else was changed.
+
 ## fiber-supplements.webp
 
 - **Used on:** `/product-comparisons/fiber-supplements`
