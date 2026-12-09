@@ -64,6 +64,13 @@ const PARTNER_OFFERS: Record<string, PartnerOffer> = {
     domain: "everlywell.pxf.io",
     lands: "https://www.everlywell.com/products/fit-colon-cancer-screening-test/",
   },
+  // CJ: the advertiser's Evergreen link with the test page as its destination.
+  "healthlabs-fit": {
+    merchant: "HealthLabs.com",
+    url: "https://www.anrdoezrs.net/click-101945158-15735109?url=https%3A%2F%2Fwww.healthlabs.com%2Foccult-blood-fecal",
+    domain: "www.anrdoezrs.net",
+    lands: "https://www.healthlabs.com/occult-blood-fecal",
+  },
 };
 
 /**

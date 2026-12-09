@@ -74,9 +74,9 @@ can do).
      follow it once to check it lands on the right product page, and add
      an entry with the merchant, link, link domain and landing page. An
      unknown key, or a link that is not https on its own domain, fails
-     the build. Used now for the two FIT kits (impact.com) in
-     `fit-test-vs-colonoscopy`. Keep affiliate links off symptom and
-     cleanse articles.
+     the build. Used now for the three FIT tests (two through impact.com,
+     one through CJ) in `fit-test-vs-colonoscopy`. Keep affiliate links
+     off symptom and cleanse articles.
    - `<AffiliateButton asin="..." label="..." />` (or `offer="..."`) for a
      single affiliate CTA
    - `<AdSlot zoneId="unique-id" />` for a Sovrn placement
