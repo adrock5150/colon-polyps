@@ -135,10 +135,11 @@ export const HUBS: Hub[] = [
     seoTitle: "Fiber, Laxative and Supplement Comparisons",
     dek: "How fiber supplements, laxatives, and other products readers ask about compare, based on their labels and the published evidence.",
     intro:
-      "These pages compare fiber supplements, laxatives, probiotics, calcium and vitamin D supplements, toilet stools, and colonoscopy prep supplies. The comparisons come from product labels and published research. We did not test any of the products.",
+      "These pages compare fiber supplements, laxatives, probiotics, calcium and vitamin D supplements, toilet stools, bidet attachments, and colonoscopy prep supplies. The comparisons come from product labels and published research. We did not test any of the products.",
     guide: [
       "For regularity: [fiber supplements](/product-comparisons/fiber-supplements), [psyllium products](/product-comparisons/psyllium-supplements), [stool softeners and laxatives](/product-comparisons/stool-softeners) and [toilet stools](/product-comparisons/toilet-stools).",
       "Other supplements readers ask about: [probiotics](/product-comparisons/probiotics-colon-health), [calcium](/product-comparisons/calcium-supplements) and [vitamin D](/product-comparisons/vitamin-d-supplements). Each page says what the evidence does and does not support, and lists its sources.",
+      "For washing in place of wiping: [bidet attachments](/product-comparisons/bidet-attachments), with what studies of bidets found and how to use one gently.",
       "Before a colonoscopy: [prep supplies](/product-comparisons/colonoscopy-prep-supplies), the clear liquids, over-the-counter items and skin care that hospital instructions list.",
     ],
     startHere: ["fiber-supplements", "stool-softeners"],
