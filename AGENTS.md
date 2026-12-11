@@ -103,6 +103,12 @@ can do).
    - If the fact-checker skill or the PubMed connector is not available
      in the session, say so and stop before publishing. If one of the
      other connectors is missing, say which and carry on without it.
+   - Record both checks in the pull request: what the fact-checker
+     flagged and what changed, and each claim checked in PubMed with its
+     PMID. A pull request without that record is not merged.
+   - Articles suggested by the content ideas on the site-analytics
+     keyword page are topics, not finished work, and go through every
+     step above like any other article.
 5. The page route, TOC, sources list, related articles, share image, and
    JSON-LD are generated automatically from the file — no route file to
    create per article. Related articles are picked by shared vocabulary
