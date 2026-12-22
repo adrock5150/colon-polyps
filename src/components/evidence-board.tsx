@@ -90,7 +90,7 @@ export function EvidenceBoard({ sources }: { sources: ArticleSource[] }) {
     <section className="border-b border-border bg-secondary/30">
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <h2 className="max-w-2xl font-heading text-2xl font-bold uppercase leading-snug text-foreground sm:text-3xl">
-          Every claim on this site traces back to one of{" "}
+          Our articles cite{" "}
           <span className="font-mono tabular-nums text-primary">{sources.length}</span> named,
           checkable sources.
         </h2>
