@@ -197,7 +197,10 @@ To give an article an image:
 3. Set all five fields in the frontmatter:
    - `heroImage`: `"/images/<hub>/<slug>.webp"`
    - `heroImageAlt`: what the image shows, specifically
-   - `imageAttribution`: the author as the source page credits them
+   - `imageAttribution`: the author as the source page credits them. The
+     JSON-LD names them as the photo's `creator`, as one person; if the
+     credit is an organization, several people, or a person with their
+     agency, add it to `IMAGE_CREATORS` in `src/lib/seo.ts`
    - `imageSourceUrl`: the file's page at its source
    - `imageLicense`: one of the keys of `IMAGE_LICENSES` in
      `src/lib/content.ts`
@@ -210,7 +213,7 @@ original" under the image; CC BY and CC BY-SA require all three. The build
 fails if a field is missing, the file is not there, the license is not
 listed, or the phone-sized copies are missing or were made from an earlier
 version of the image. The share image always comes from `opengraph-image.tsx`, not the
-photo. The JSON-LD lists the photo with its credit and license.
+photo. The JSON-LD lists the photo with its creator, credit and license.
 
 
 <!-- BEGIN:nextjs-agent-upgrade -->

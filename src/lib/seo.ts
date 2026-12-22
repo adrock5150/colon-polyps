@@ -124,6 +124,42 @@ export function siteJsonLd() {
   };
 }
 
+type ImageCreator = { "@type": "Person" | "Organization"; name: string };
+
+const person = (name: string): ImageCreator => ({ "@type": "Person", name });
+const organization = (name: string): ImageCreator => ({ "@type": "Organization", name });
+
+/**
+ * Who made a hero photo, for each `imageAttribution` that is not simply one
+ * person's name: organizations, several people, and people credited together
+ * with their agency. Any other credit is one person, named as it stands.
+ */
+const IMAGE_CREATORS: Record<string, ImageCreator | ImageCreator[]> = {
+  "Bill Branson, National Cancer Institute": person("Bill Branson"),
+  "Blausen Medical Communications, Inc.": organization("Blausen Medical Communications, Inc."),
+  "Cancer Research UK / Wikimedia Commons": organization("Cancer Research UK"),
+  "Cancer Research UK / Wikimedia Commons, adapted by Iruka13": [
+    organization("Cancer Research UK"),
+    person("Iruka13"),
+  ],
+  "DataBase Center for Life Science (DBCLS)": organization("DataBase Center for Life Science (DBCLS)"),
+  "Emanuel Jöbstl and Martin Thoma": [person("Emanuel Jöbstl"), person("Martin Thoma")],
+  "Linda Bartlett, National Cancer Institute": person("Linda Bartlett"),
+  "Mogana Das Murtey and Patchamuthu Ramasamy": [
+    person("Mogana Das Murtey"),
+    person("Patchamuthu Ramasamy"),
+  ],
+  "National Cancer Institute": organization("National Cancer Institute"),
+  "National Institute of Allergy and Infectious Diseases (NIAID)": organization(
+    "National Institute of Allergy and Infectious Diseases (NIAID)",
+  ),
+  "Rhoda Baer, National Cancer Institute": person("Rhoda Baer"),
+  "Samir at the English-language Wikipedia": person("Samir"),
+  "Scott Bauer, USDA Agricultural Research Service": person("Scott Bauer"),
+  "U.S. Department of Agriculture": organization("U.S. Department of Agriculture"),
+  "USDA Agricultural Research Service": organization("USDA Agricultural Research Service"),
+};
+
 /**
  * An article's hero photo as an `ImageObject`, with who made it, its license
  * and its source page, which Google Images can show next to the photo. No
@@ -136,6 +172,7 @@ function heroImageJsonLd(frontmatter: ArticleFrontmatter) {
     url: `${SITE_URL}${heroImage}`,
     contentUrl: `${SITE_URL}${heroImage}`,
     caption: frontmatter.heroImageAlt,
+    creator: imageAttribution ? (IMAGE_CREATORS[imageAttribution] ?? person(imageAttribution)) : undefined,
     creditText: imageAttribution,
     license: imageLicense ? IMAGE_LICENSES[imageLicense] : undefined,
     acquireLicensePage: imageSourceUrl,
